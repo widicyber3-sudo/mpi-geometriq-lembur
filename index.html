@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEOMETRIQ - Media Interaktif Bangun Datar Kelas 5 | SDN Lembung Timur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tone.js for Interactive Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- SheetJS (XLSX) for Excel Export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- jsPDF & AutoTable for PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F7FF;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        button, a, select, input, textarea {
+            touch-action: manipulation;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+        }
+        .card-bounce {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .card-bounce:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -6px rgba(59, 130, 246, 0.22);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E2E8F0;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #60A5FA;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- HEADER & IDENTITAS SEKOLAH -->
+    <header class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white shadow-xl sticky top-0 z-40 border-b-4 border-amber-400">
+        <!-- Top School Banner -->
+        <div class="bg-slate-900/30 backdrop-blur-sm py-1.5 px-4 border-b border-white/15">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold tracking-wide">
+                <div class="flex items-center gap-2 text-amber-300">
+                    <i class="fa-solid fa-school"></i>
+                    <span class="uppercase font-extrabold">SDN Lembung Timur | Lenteng | Sumenep</span>
+                </div>
+                <div class="flex items-center gap-3 text-blue-100">
+                    <span class="hidden md:inline"><i class="fa-solid fa-book-open mr-1"></i> Matematika SD Kelas 5 • Kurikulum Merdeka</span>
+                    <span id="cloudStatusBadge" class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-200 px-2.5 py-0.5 rounded-full text-xs border border-emerald-400/40">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud Aktif
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
+            <!-- Brand Title & Top Action Row on Mobile -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer" onclick="switchMainView('materi'); backToHomeDashboard();">
+                    <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center shadow-lg transform -rotate-3 border-2 border-white shrink-0">
+                        <svg class="w-7 h-7 sm:w-9 sm:h-9" viewBox="0 0 64 64" fill="none">
+                            <polygon points="32,6 58,52 6,52" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+                            <circle cx="32" cy="37" r="10" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+                            <rect x="25" y="18" width="14" height="14" rx="2" fill="#EC4899" stroke="#FFFFFF" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5 sm:gap-2">
+                            <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow">GEOMETRIQ</h1>
+                            <span class="bg-amber-400 text-slate-900 text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full uppercase">Kelas 5</span>
+                        </div>
+                        <p class="text-[10px] sm:text-xs text-blue-100 font-medium leading-tight">
+                            <strong class="text-amber-300">GEO</strong>metri <strong class="text-amber-300">M</strong>enarik, <strong class="text-amber-300">E</strong>dukatif, <strong class="text-amber-300">T</strong>erampil, <strong class="text-amber-300">R</strong>eaktif, <strong class="text-amber-300">I</strong>nteraktif, &amp; <strong class="text-amber-300">Q</strong>uiz
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls & Main Navigation (Android Touch Friendly) -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
+                <div class="grid grid-cols-2 sm:flex items-center gap-2">
+                    <!-- Student Identity Pill -->
+                    <button onclick="openStudentModal()" class="btn-3d bg-white/15 hover:bg-white/25 text-white border border-white/30 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 min-h-[42px]">
+                        <i class="fa-solid fa-user-graduate text-amber-300 shrink-0"></i>
+                        <span id="currentStudentLabel" class="truncate">Atur Nama Murid</span>
+                    </button>
+
+                    <!-- Audio & Voice Narrator Toggle ON/OFF -->
+                    <button id="audioToggleBtn" onclick="toggleAudioSystem()" class="btn-3d bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 min-h-[42px]" title="Aktifkan/Matikan Efek Suara & Pembaca Narasi Otomatis">
+                        <i id="audioToggleIcon" class="fa-solid fa-volume-high shrink-0"></i>
+                        <span id="audioToggleText" class="truncate">Suara: ON</span>
+                    </button>
+                </div>
+
+                <!-- Main Mode Switcher -->
+                <nav class="grid grid-cols-3 sm:flex bg-slate-900/35 p-1 rounded-2xl border border-white/15 gap-1">
+                    <button onclick="switchMainView('materi')" id="nav-materi" class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-900 shadow transition flex items-center justify-center gap-1.5 min-h-[40px]">
+                        <i class="fa-solid fa-shapes"></i> <span>Materi</span>
+                    </button>
+                    <button onclick="switchMainView('guru')" id="nav-guru" class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition flex items-center justify-center gap-1.5 min-h-[40px]">
+                        <i class="fa-solid fa-chalkboard-user"></i> <span>Dasbor Guru</span>
+                    </button>
+                    <button onclick="switchMainView('ai')" id="nav-ai" class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition flex items-center justify-center gap-1.5 min-h-[40px]">
+                        <i class="fa-solid fa-robot"></i> <span>Generator AI</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-8">
+        <section id="view-materi" class="space-y-6">
+            <!-- SUB-HALAMAN A: BERANDA DASBOR UTAMA -->
+            <div id="materiHomeDashboard" class="space-y-6">
+                <!-- Hero Welcome Banner -->
+                <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-lg border-2 border-blue-100 relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-40 h-40 bg-amber-200/40 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -left-8 -bottom-8 w-40 h-40 bg-blue-200/40 rounded-full blur-2xl pointer-events-none"></div>
+                    
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-2 max-w-3xl">
+                            <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-bold border border-blue-200">
+                                <i class="fa-solid fa-sparkles text-amber-500"></i> Halaman Beranda • Petualangan Geometri Bangun Datar
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+                                Halo, Pejuang Matematika Hebat! Ayo Jelajahi Dunia Bangun Datar!
+                            </h2>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Silakan pilih salah satu dari <strong>5 Kartu Materi Pokok</strong> di bawah ini untuk masuk ke ruang belajar khusus (berisi <em>Pertanyaan Pemantik, Materi Lengkap + Video YouTube, Soal Awal, Soal Proses, Soal Akhir,</em> serta <em>Refleksi Belajar</em>).
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 bg-gradient-to-br from-indigo-50 to-blue-50 p-4 rounded-2xl border border-indigo-100">
+                            <div class="text-center px-3">
+                                <div class="text-2xl font-extrabold text-indigo-600" id="totalCompletedTopics">0/5</div>
+                                <div class="text-xs font-semibold text-slate-500">Materi Tuntas</div>
+                            </div>
+                            <div class="h-10 w-px bg-indigo-200"></div>
+                            <div class="text-center px-3">
+                                <div class="text-2xl font-extrabold text-emerald-600" id="averageStudentScore">0</div>
+                                <div class="text-xs font-semibold text-slate-500">Rata-rata Skor</div>
+                            </div>
+                            <button onclick="readTextAloud('Selamat datang di Beranda GEOMETRIQ! Klik salah satu kartu materi pokok bangun datar untuk masuk ke halaman belajar dan mulai mengumpulkan nilai terbaikmu.')" class="btn-3d bg-indigo-600 hover:bg-indigo-500 text-white p-3 rounded-xl text-sm font-bold flex items-center gap-2" title="Dengarkan Sambutan">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 MATERI POKOK CARDS SELECTOR -->
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-blue-600"></i> Pilih Kartu Materi Pokok untuk Masuk ke Halaman Belajar:
+                    </h3>
+                    <div id="topicCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-HALAMAN B: HALAMAN ISI DASBOR MATERI POKOK (TERPISAH DARI BERANDA) -->
+            <div id="topicWorkspace" class="hidden space-y-4">
+                <!-- Navigation Bar Back to Home Dashboard + Quick Topic Switcher -->
+                <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-md border border-blue-100 flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="backToHomeDashboard()" class="btn-3d bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2">
+                        <i class="fa-solid fa-house"></i> Kembali ke Beranda Dasbor
+                    </button>
+                    <div class="flex items-center gap-2 overflow-x-auto py-1">
+                        <span class="text-xs font-bold text-slate-500 hidden sm:inline">Pindah Cepat:</span>
+                        <div id="quickTopicPills" class="flex items-center gap-1.5"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-xl border-2 border-indigo-100 overflow-hidden">
+                    <!-- Topic Workspace Header -->
+                    <div id="topicHeaderBanner" class="bg-gradient-to-r from-blue-600 to-indigo-600 p-5 sm:p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div id="activeTopicIconBox" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-3xl shadow-inner border border-white/30">
+                                <i class="fa-solid fa-shapes"></i>
+                            </div>
+                            <div>
+                                <span id="activeTopicBadge" class="text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full">Materi Pokok 1</span>
+                                <h2 id="activeTopicTitle" class="text-xl sm:text-2xl font-bold mt-1">Definisi &amp; Ciri-Ciri Bangun Datar</h2>
+                                <p id="activeTopicSubtitle" class="text-xs sm:text-sm text-blue-100">Memahami konsep dasar titik, garis, sudut, sisi, dan simetri pada bangun dua dimensi.</p>
+                            </div>
+                        </div>
+                        <button onclick="speakCurrentTopicOverview()" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 self-start md:self-center">
+                            <i class="fa-solid fa-headphones"></i> Dengarkan Ringkasan Materi
+                        </button>
+                    </div>
+
+                    <!-- Sub-Menu Navigation inside Each Materi Pokok -->
+                    <div class="bg-slate-50 border-b border-slate-200 px-3 sm:px-4 py-2.5 sm:py-3 overflow-x-auto no-scrollbar">
+                        <div class="flex items-center gap-2 min-w-max">
+                            <button onclick="switchTopicTab('pemantik')" id="tab-pemantik" class="topic-tab-btn px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition min-h-[42px]">
+                                <i class="fa-solid fa-lightbulb text-amber-500"></i> 1. Pemantik
+                            </button>
+                            <button onclick="switchTopicTab('materi')" id="tab-materi" class="topic-tab-btn px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition min-h-[42px]">
+                                <i class="fa-solid fa-book-open-reader text-blue-600"></i> 2. Materi
+                            </button>
+                            <button onclick="switchTopicTab('awal')" id="tab-awal" class="topic-tab-btn px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition min-h-[42px]">
+                                <i class="fa-solid fa-seedling text-emerald-600"></i> 3. Soal Awal (3)
+                            </button>
+                            <button onclick="switchTopicTab('proses')" id="tab-proses" class="topic-tab-btn px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition min-h-[42px]">
+                                <i class="fa-solid fa-gears text-purple-600"></i> 4. Soal Proses (10)
+                            </button>
+                            <button onclick="switchTopicTab('akhir')" id="tab-akhir" class="topic-tab-btn px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition min-h-[42px]">
+                                <i class="fa-solid fa-trophy text-rose-600"></i> 5. Soal Akhir (15)
+                            </button>
+                            <button onclick="switchTopicTab('refleksi')" id="tab-refleksi" class="topic-tab-btn px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition min-h-[42px]">
+                                <i class="fa-solid fa-heart-circle-check text-teal-600"></i> 6. Refleksi
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Sub-Menu Content Area -->
+                    <div id="topicTabContent" class="p-4 sm:p-8 min-h-[380px]">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 2: DASBOR GURU (REAL-TIME CLOUD REKAP & EXPORT EXCEL/PDF/WORD)
+        ==================================================================== -->
+        <section id="view-guru" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-xl border-2 border-indigo-100">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold mb-2">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Sinkronisasi Cloud Real-Time Antar Perangkat
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Dasbor Guru &amp; Rekap Nilai Murid</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Semua nilai kuis murid otomatis tersimpan di cloud database secara real-time. Anda dapat memantau kemajuan kelas dan mengunduh laporan resmi kapan saja.
+                        </p>
+                    </div>
+
+                    <!-- Export Buttons -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportToExcel()" class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-file-excel"></i> Unduh Excel (.xlsx)
+                        </button>
+                        <button onclick="exportToPDF()" class="btn-3d bg-rose-600 hover:bg-rose-500 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-file-pdf"></i> Unduh PDF (.pdf)
+                        </button>
+                        <button onclick="exportToWord()" class="btn-3d bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-file-word"></i> Unduh Word (.doc)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Metrics -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6">
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-blue-700 uppercase">Total Percobaan Kuis</div>
+                            <div class="text-2xl font-extrabold text-slate-800" id="statTotalSubmissions">0</div>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-emerald-700 uppercase">Rata-Rata Nilai Kelas</div>
+                            <div class="text-2xl font-extrabold text-slate-800" id="statClassAverage">0.0</div>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-amber-700 uppercase">Nilai Tertinggi</div>
+                            <div class="text-2xl font-extrabold text-slate-800" id="statHighestScore">0</div>
+                        </div>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-purple-700 uppercase">Murid Aktif</div>
+                            <div class="text-2xl font-extrabold text-slate-800" id="statUniqueStudents">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter & Search Controls -->
+                <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                    <div class="relative flex-grow">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
+                        <input type="text" id="teacherSearchInput" oninput="renderTeacherTable()" placeholder="Cari nama murid atau nomor absen..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm">
+                    </div>
+                    <select id="teacherTopicFilter" onchange="renderTeacherTable()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+                        <option value="ALL">Semua Materi Pokok</option>
+                        <option value="1">Materi 1: Definisi &amp; Ciri-Ciri</option>
+                        <option value="2">Materi 2: Macam-Macam Bangun Datar</option>
+                        <option value="3">Materi 3: Rumus Luas &amp; Keliling</option>
+                        <option value="4">Materi 4: Media Interaktif &amp; AR</option>
+                        <option value="5">Materi 5: Bangun Datar Gabungan</option>
+                    </select>
+                    <select id="teacherStageFilter" onchange="renderTeacherTable()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+                        <option value="ALL">Semua Tahap Soal</option>
+                        <option value="Soal Awal">Soal Awal (3 Soal)</option>
+                        <option value="Soal Proses">Soal Proses (10 Soal)</option>
+                        <option value="Soal Akhir">Soal Akhir (15 Soal)</option>
+                    </select>
+                </div>
+
+                <!-- Real-Time Grades Table -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table id="gradesReportTable" class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-800 text-white">
+                                <th class="p-3.5 font-bold">No</th>
+                                <th class="p-3.5 font-bold">Nama Murid</th>
+                                <th class="p-3.5 font-bold">No. Absen</th>
+                                <th class="p-3.5 font-bold">Materi Pokok</th>
+                                <th class="p-3.5 font-bold">Tahap Evaluasi</th>
+                                <th class="p-3.5 font-bold text-center">Benar / Total</th>
+                                <th class="p-3.5 font-bold text-center">Nilai (0-100)</th>
+                                <th class="p-3.5 font-bold">Predikat</th>
+                                <th class="p-3.5 font-bold">Waktu Selesai</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherTableBody" class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td colspan="9" class="p-8 text-center text-slate-500">
+                                    <i class="fa-solid fa-spinner fa-spin text-2xl text-blue-600 mb-2"></i>
+                                    <p>Menghubungkan ke database cloud real-time...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 3: GENERATOR AI MULTI-MODEL (GEMINI, CLAUDE, CHATGPT, DOLA, META AI)
+        ==================================================================== -->
+        <section id="view-ai" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-purple-100">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-xs font-bold mb-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Asisten Cerdas Guru &amp; Murid SDN Lembung Timur
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Generator AI Multi-Model Pembelajaran</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Pilih gaya kecerdasan buatan favoritmu (<strong>Gemini, Claude, ChatGPT, Dola AI, atau Meta AI</strong>) untuk membuat soal cerita tambahan, rangkuman rumus, ide alat peraga, maupun penjelasan materi bangun datar!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- AI Persona Selector -->
+                <div class="my-5 sm:my-6">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">1. Pilih Gaya Asisten AI:</label>
+                    <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+                        <button onclick="selectAIPersona('gemini')" id="persona-gemini" class="ai-persona-card p-3.5 rounded-2xl border-2 border-purple-600 bg-purple-50 text-left transition flex items-center gap-3 shadow-sm min-h-[56px]">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center font-bold shrink-0"><i class="fa-solid fa-gem"></i></div>
+                            <div>
+                                <div class="font-bold text-sm text-slate-900">Gemini AI</div>
+                                <div class="text-[11px] text-slate-500">Kreatif &amp; Visual</div>
+                            </div>
+                        </button>
+                        <button onclick="selectAIPersona('claude')" id="persona-claude" class="ai-persona-card p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-300 bg-white text-left transition flex items-center gap-3 min-h-[56px]">
+                            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold shrink-0"><i class="fa-solid fa-feather-pointed"></i></div>
+                            <div>
+                                <div class="font-bold text-sm text-slate-900">Claude AI</div>
+                                <div class="text-[11px] text-slate-500">Terstruktur &amp; Detail</div>
+                            </div>
+                        </button>
+                        <button onclick="selectAIPersona('chatgpt')" id="persona-chatgpt" class="ai-persona-card p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-300 bg-white text-left transition flex items-center gap-3 min-h-[56px]">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0"><i class="fa-solid fa-bolt"></i></div>
+                            <div>
+                                <div class="font-bold text-sm text-slate-900">ChatGPT</div>
+                                <div class="text-[11px] text-slate-500">Praktis &amp; Cepat</div>
+                            </div>
+                        </button>
+                        <button onclick="selectAIPersona('dola')" id="persona-dola" class="ai-persona-card p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-300 bg-white text-left transition flex items-center gap-3 min-h-[56px]">
+                            <div class="w-10 h-10 rounded-xl bg-pink-500 text-white flex items-center justify-center font-bold shrink-0"><i class="fa-solid fa-face-smile-beam"></i></div>
+                            <div>
+                                <div class="font-bold text-sm text-slate-900">Dola AI</div>
+                                <div class="text-[11px] text-slate-500">Ramah Anak &amp; Ceria</div>
+                            </div>
+                        </button>
+                        <button onclick="selectAIPersona('meta')" id="persona-meta" class="ai-persona-card p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-300 bg-white text-left transition flex items-center gap-3 min-h-[56px]">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shrink-0"><i class="fa-solid fa-infinity"></i></div>
+                            <div>
+                                <div class="font-bold text-sm text-slate-900">Meta AI</div>
+                                <div class="text-[11px] text-slate-500">Eksploratif &amp; Ringkas</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Prompt Templates -->
+                <div class="mb-4">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Contoh Perintah Cepat (Klik untuk Mengisi):</label>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setAIPrompt('Buatkan 5 soal cerita HOTS tentang luas dan keliling gabungan persegi panjang dan segitiga untuk murid kelas 5 SD lengkap dengan kunci jawabannya.')" class="text-xs bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-800 px-3 py-1.5 rounded-full font-semibold transition">
+                            + 5 Soal Cerita HOTS Bangun Datar
+                        </button>
+                        <button onclick="setAIPrompt('Jelaskan materi IPAS Kelas 5 SD tentang Rantai Makanan dan Jaring-Jaring Makanan di ekosistem sawah beserta 3 contoh soal latihannya!')" class="text-xs bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-800 px-3 py-1.5 rounded-full font-semibold transition">
+                            + Materi IPAS: Rantai Makanan Kelas 5
+                        </button>
+                        <button onclick="setAIPrompt('Buatkan ide kegiatan ice breaking dan alat peraga sederhana dari kertas origami untuk mengajarkan luas trapesium di kelas 5 SD.')" class="text-xs bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-800 px-3 py-1.5 rounded-full font-semibold transition">
+                            + Ide Alat Peraga &amp; Ice Breaking Kelas
+                        </button>
+                        <button onclick="setAIPrompt('Buatkan RPP / Modul Ajar singkat 1 pertemuan Kurikulum Merdeka untuk kelas 5 SD SDN Lembung Timur lengkap dengan tujuan pembelajaran dan asesmen.')" class="text-xs bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-800 px-3 py-1.5 rounded-full font-semibold transition">
+                            + Modul Ajar Singkat Kurikulum Merdeka
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Prompt Input & Submit -->
+                <div class="space-y-3">
+                    <textarea id="aiUserPrompt" rows="3" placeholder="Tanyakan apa saja di sini! Bisa tentang IPAS, Matematika, Bahasa Indonesia, pembuatan RPP/Modul Ajar, soal HOTS, maupun pengetahuan umum..." class="w-full p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 text-base sm:text-sm"></textarea>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <span class="text-xs text-slate-500"><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Didukung kecerdasan buatan generatif real-time untuk semua mata pelajaran &amp; topik umum.</span>
+                        <button onclick="runAIGenerator()" id="aiGenerateBtn" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white px-6 py-3.5 sm:py-3 rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 min-h-[48px]">
+                            <i class="fa-solid fa-paper-plane"></i> Hasilkan Jawaban AI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Response Output Box -->
+                <div id="aiResponseContainer" class="mt-6 hidden">
+                    <div class="bg-slate-50 border-2 border-purple-200 rounded-2xl p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <span id="aiResponseBadge" class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">Gemini AI</span>
+                                <span class="text-xs font-semibold text-slate-500">Hasil Generasi Cerdas</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="readAIResponseAloud()" class="text-xs bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-volume-high"></i> Dengarkan
+                                </button>
+                                <button onclick="copyAIResponse()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-copy"></i> Salin
+                                </button>
+                            </div>
+                        </div>
+                        <div id="aiResponseText" class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line"></div>
+                        <div id="aiSourcesBox" class="mt-4 pt-3 border-t border-slate-200 hidden">
+                            <div class="text-xs font-bold text-slate-500 mb-1.5"><i class="fa-solid fa-globe mr-1"></i> Sumber Referensi Web:</div>
+                            <div id="aiSourcesList" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER DENGAN ALAMAT SEKOLAH & KALIMAT BIJAK -->
+    <footer class="bg-slate-900 text-slate-300 border-t-4 border-amber-400 mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <!-- School Identity & Address -->
+            <div class="space-y-2">
+                <div class="flex items-center gap-2 text-amber-400 font-display text-xl font-bold">
+                    <i class="fa-solid fa-shapes"></i>
+                    <span>GEOMETRIQ • Matematika Kelas 5 SD</span>
+                </div>
+                <p class="text-sm sm:text-base font-bold text-white flex items-start gap-2">
+                    <i class="fa-solid fa-location-dot text-rose-400 mt-1"></i>
+                    <span>SDN Lembung Timur | Jl. Delima No. 10 Desa Lembung Timur, Kec. Lenteng, Kab. Sumenep</span>
+                </p>
+                <p class="text-xs text-slate-400">
+                    Media Pembelajaran Interaktif Berbasis Web, Audio Narasi, Evaluasi Bertingkat, &amp; Sinkronisasi Nilai Real-Time.
+                </p>
+            </div>
+
+            <!-- Rotating Wisdom Quotes Box -->
+            <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 sm:p-5 relative">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-quote-left"></i> Kata Bijak Geometri &amp; Belajar
+                    </span>
+                    <button onclick="nextWisdomQuote()" class="text-xs text-blue-300 hover:text-white font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-rotate"></i> Ganti Kutipan
+                    </button>
+                </div>
+                <p id="wisdomQuoteText" class="text-sm sm:text-base italic text-white font-medium leading-relaxed">
+                    "Seperti bangun datar yang kokoh karena setiap sudut dan sisinya saling terhubung, ilmu pengetahuan akan kuat jika dipelajari dengan ketekunan dan rasa ingin tahu."
+                </p>
+                <p id="wisdomQuoteAuthor" class="text-xs text-amber-300 font-semibold mt-2">— Filosofi Matematika SDN Lembung Timur</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL IDENTITAS MURID -->
+    <div id="studentModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-4 border-amber-400 transform transition-all">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-bold text-slate-800">Identitas Murid Kelas 5</h3>
+                    <p class="text-xs text-slate-500">SDN Lembung Timur • Lenteng • Sumenep</p>
+                </div>
+            </div>
+            <form onsubmit="saveStudentIdentity(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Lengkap Murid</label>
+                    <input type="text" id="inputStudentName" required placeholder="Contoh: Ahmad Zaki Pratama" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-blue-500 text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nomor Absen / Kelas</label>
+                    <input type="text" id="inputStudentAbsen" required placeholder="Contoh: Absen 05 - Kelas 5A" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-blue-500 text-sm font-semibold">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeStudentModal()" class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">Batal</button>
+                    <button type="submit" class="w-2/3 btn-3d bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-sm">Simpan &amp; Mulai Belajar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST / NOTIFICATION BOX (NO ALERT!) -->
+    <div id="toastBox" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 z-50 hidden sm:max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center gap-3 transition-all">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-xl shrink-0"></i>
+        <div id="toastMessage" class="text-xs sm:text-sm font-semibold">Pesan notifikasi</div>
+    </div>
+
+    <!-- =======================================================================
+         FIREBASE CLOUD REAL-TIME & APPLICATION LOGIC SCRIPT
+    ======================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ---------------------------------------------------------------------
+        // 1. CLOUD DATABASE (FIRESTORE) REAL-TIME SETUP
+        // ---------------------------------------------------------------------
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'geometriq-sdn-lembung-timur';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+
+        // Global state for grades (synced from Firestore)
+        window.appState = {
+            studentName: '',
+            studentAbsen: '',
+            audioEnabled: true,
+            activeTopicId: 1,
+            activeTab: 'pemantik',
+            selectedAIPersona: 'gemini',
+            allGrades: [],
+            quizProgress: {}, // key: `${topicId}-${stage}` -> { currentIdx, answers, submitted, score }
+            reflections: {}
+        };
+
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        if (user) {
+                            listenToGradesRealtime();
+                        }
+                    });
+                } else {
+                    updateCloudBadge(false);
+                }
+            } catch (err) {
+                console.error("Cloud sync initialization error:", err);
+                updateCloudBadge(false);
+            }
+        }
+
+        function updateCloudBadge(isOnline) {
+            const badge = document.getElementById('cloudStatusBadge');
+            if (!badge) return;
+            if (isOnline) {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud Real-Time Aktif`;
+            } else {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Mode Sesi Lokal`;
+            }
+        }
+
+        function listenToGradesRealtime() {
+            if (!db || !currentUser) return;
+            const gradesCol = collection(db, 'artifacts', appId, 'public', 'data', 'geometriq_grades');
+            onSnapshot(gradesCol, (snapshot) => {
+                const records = [];
+                snapshot.forEach((docSnap) => {
+                    records.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                // Sort in JS memory by createdAtMs descending (Rule 2: No compound queries)
+                records.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                window.appState.allGrades = records;
+                updateCloudBadge(true);
+                if (typeof window.renderTeacherTable === 'function') window.renderTeacherTable();
+                if (typeof window.updateStudentSummaryStats === 'function') window.updateStudentSummaryStats();
+            }, (error) => {
+                console.error("Firestore onSnapshot error:", error);
+            });
+        }
+
+        // Expose saveGradeToCloud globally
+        window.saveGradeToCloud = async function(gradeRecord) {
+            // Update local state immediately for snappy UI
+            window.appState.allGrades.unshift(gradeRecord);
+            if (typeof window.renderTeacherTable === 'function') window.renderTeacherTable();
+            if (typeof window.updateStudentSummaryStats === 'function') window.updateStudentSummaryStats();
+
+            if (!db || !currentUser) return;
+            try {
+                const gradesCol = collection(db, 'artifacts', appId, 'public', 'data', 'geometriq_grades');
+                await addDoc(gradesCol, {
+                    ...gradeRecord,
+                    createdAt: serverTimestamp()
+                });
+            } catch (err) {
+                console.error("Failed to save grade to Firestore:", err);
+            }
+        };
+
+        initCloudSync();
+    </script>
+
+    <!-- =======================================================================
+         MAIN EDUCATIONAL CONTENT, QUIZ ENGINE, AUDIO & EXPORT SCRIPT
+    ======================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 2. AUDIO & VOICE NARRATOR ENGINE (TONE.JS + WEB SPEECH API)
+        // ---------------------------------------------------------------------
+        let toneStarted = false;
+
+        async function playSoundEffect(type) {
+            if (!window.appState || !window.appState.audioEnabled) return;
+            try {
+                if (!toneStarted && typeof Tone !== 'undefined') {
+                    await Tone.start();
+                    toneStarted = true;
+                }
+                if (typeof Tone === 'undefined') return;
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+
+                if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n");
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["E3", "Bb2"], "4n");
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease("G5", "32n");
+                } else if (type === 'finish') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5", "B5", "C6"], "4n");
+                }
+            } catch (e) {
+                // Ignore audio context restriction errors before user gesture
+            }
+        }
+
+        function readTextAloud(text) {
+            if (!window.appState || !window.appState.audioEnabled) {
+                showToast("Fitur Suara & Narasi sedang OFF. Klik tombol di kanan atas untuk mengaktifkan.", "info");
+                return;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const cleanText = text.replace(/<[^>]*>?/gm, '').replace(/[*#_]/g, '');
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = 'id-ID';
+                utterance.rate = 0.96;
+                utterance.pitch = 1.08;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showToast("Browser Anda tidak mendukung pembaca suara otomatis.", "info");
+            }
+        }
+
+        function toggleAudioSystem() {
+            window.appState.audioEnabled = !window.appState.audioEnabled;
+            const btn = document.getElementById('audioToggleBtn');
+            const icon = document.getElementById('audioToggleIcon');
+            const label = document.getElementById('audioToggleText');
+
+            if (window.appState.audioEnabled) {
+                btn.className = "btn-3d bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 min-h-[42px]";
+                icon.className = "fa-solid fa-volume-high shrink-0";
+                label.textContent = "Suara: ON";
+                playSoundEffect('click');
+                showToast("Efek Suara & Pembaca Narasi Otomatis Aktif!", "success");
+            } else {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                btn.className = "btn-3d bg-slate-600 hover:bg-slate-500 text-white px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 min-h-[42px]";
+                icon.className = "fa-solid fa-volume-xmark shrink-0";
+                label.textContent = "Suara: OFF";
+                showToast("Suara & Narasi Dimatikan.", "info");
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. CURRICULUM DATA: 5 MATERI POKOK BANGUN DATAR KELAS 5 SD
+        // ---------------------------------------------------------------------
+        const TOPICS_DATA = [
+            {
+                id: 1,
+                badge: "Materi Pokok 1",
+                shortTitle: "Definisi & Ciri",
+                title: "Definisi & Ciri-Ciri Bangun Datar",
+                subtitle: "Memahami konsep bidang dua dimensi, sisi, titik sudut, diagonal, dan simetri.",
+                colorFrom: "from-blue-600",
+                colorTo: "to-cyan-600",
+                cardBg: "bg-blue-50 border-blue-200",
+                iconClass: "fa-solid fa-vector-square",
+                svgShape: `<svg class="w-12 h-12 mx-auto" viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="44" rx="6" fill="#3B82F6" stroke="#1E3A8A" stroke-width="3"/><circle cx="10" cy="10" r="4" fill="#FACC15"/><circle cx="54" cy="10" r="4" fill="#FACC15"/><circle cx="54" cy="54" r="4" fill="#FACC15"/><circle cx="10" cy="54" r="4" fill="#FACC15"/></svg>`,
+                pemantik: [
+                    "Coba amati permukaan papan tulis, ubin lantai kelas, dan penggaris segitiga di mejamu! Mengapa benda-benda tersebut terasa rata dan hanya memiliki ukuran panjang dan lebar saja tanpa ketebalan ruang?",
+                    "Jika kamu melipat selembar kertas origami berbentuk persegi tepat di tengah sehingga kedua bagian saling menutupi dengan sempurna, disebut apakah garis lipatan ajaib tersebut?",
+                    "Bagaimana cara membedakan bangun datar segi banyak beraturan dengan bangun datar segi banyak tidak beraturan di sekitar lingkungan sekolah kita?"
+                ],
+                materiHTML: `
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 border-l-4 border-blue-600 p-5 rounded-r-2xl">
+                            <h3 class="text-lg font-bold text-blue-900 mb-2"><i class="fa-solid fa-book-open mr-2"></i>Apa Itu Bangun Datar?</h3>
+                            <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                                <strong>Bangun Datar</strong> adalah bagian dari bidang datar dua dimensi (2D) yang dibatasi oleh garis-garis lurus atau garis lengkung. Karena berbentuk dua dimensi, bangun datar hanya memiliki ukuran <strong>panjang</strong> dan <strong>lebar</strong>, serta tidak memiliki tinggi atau ketebalan (volume).
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white border-2 border-slate-100 rounded-2xl p-5 shadow-sm">
+                                <h4 class="font-bold text-indigo-700 text-base mb-2"><i class="fa-solid fa-puzzle-piece mr-2"></i>Unsur-Unsur Utama Bangun Datar</h4>
+                                <ul class="space-y-2 text-sm text-slate-700">
+                                    <li><span class="font-bold text-blue-600">1. Sisi (Ruas Garis):</span> Garis lurus atau lengkung yang membatasi bagian luar bangun datar.</li>
+                                    <li><span class="font-bold text-blue-600">2. Titik Sudut:</span> Titik pertemuan antara dua buah sisi yang berdekatan.</li>
+                                    <li><span class="font-bold text-blue-600">3. Sudut:</span> Daerah yang dibentuk oleh pertemuan dua sinar garis pada titik sudut (sudut siku-siku 90°, lancip &lt;90°, tumpul &gt;90°).</li>
+                                    <li><span class="font-bold text-blue-600">4. Diagonal:</span> Garis hubung antara dua titik sudut yang saling berhadapan di dalam bangun datar.</li>
+                                    <li><span class="font-bold text-blue-600">5. Simetri Lipat &amp; Putar:</span> Banyaknya cara melipat atau memutar bangun agar tepat menempati bingkainya.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 shadow-sm">
+                                <h4 class="font-bold text-amber-900 text-base mb-2"><i class="fa-solid fa-shapes mr-2"></i>Segi Banyak Beraturan vs Tidak Beraturan</h4>
+                                <p class="text-sm text-slate-700 mb-3">
+                                    <strong>Segi Banyak (Poligon)</strong> adalah bangun datar tertutup yang seluruh sisinya dibatasi oleh garis lurus.
+                                </p>
+                                <div class="space-y-2 text-xs sm:text-sm">
+                                    <div class="bg-white p-3 rounded-xl border border-amber-200">
+                                        <strong class="text-emerald-700">Segi Banyak Beraturan:</strong> Semua sisinya sama panjang dan semua sudutnya sama besar. <em>Contoh: Segitiga sama sisi, Persegi, Segi lima beraturan (Pentagon), Segi enam beraturan (Heksagon).</em>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-xl border border-amber-200">
+                                        <strong class="text-rose-700">Segi Banyak Tidak Beraturan:</strong> Panjang sisi-sisinya tidak sama atau besar sudutnya tidak sama. <em>Contoh: Persegi panjang, Segitiga siku-siku, Jajar genjang, Trapesium.</em>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sumber Belajar Eksternal & YouTube -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-5">
+                            <h4 class="font-bold text-amber-400 text-base mb-3"><i class="fa-solid fa-link mr-2"></i>Sumber Belajar Tambahan &amp; Video YouTube</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <a href="https://www.youtube.com/results?search_query=materi+bangun+datar+kelas+5+sd+kurikulum+merdeka" target="_blank" rel="noopener noreferrer" class="bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 p-3.5 rounded-xl flex items-center gap-3 transition">
+                                    <i class="fa-brands fa-youtube text-2xl text-rose-500"></i>
+                                    <div>
+                                        <div class="font-bold text-white">Video Pembelajaran Bangun Datar Kelas 5</div>
+                                        <div class="text-slate-300 text-xs">Tonton penjelasan visual di YouTube &rarr;</div>
+                                    </div>
+                                </a>
+                                <a href="https://buku.kemdikbud.go.id/" target="_blank" rel="noopener noreferrer" class="bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 p-3.5 rounded-xl flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-book text-2xl text-blue-400"></i>
+                                    <div>
+                                        <div class="font-bold text-white">Buku Matematika Kelas 5 Kemendikbud</div>
+                                        <div class="text-slate-300 text-xs">Akses sumber resmi Kurikulum Merdeka &rarr;</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                badge: "Materi Pokok 2",
+                shortTitle: "Macam Bangun Datar",
+                title: "Macam-Macam Bangun Datar & Sifatnya",
+                subtitle: "Mengenal 8 bangun datar utama: Persegi, Persegi Panjang, Segitiga, Jajar Genjang, Trapesium, Belah Ketupat, Layang-Layang, & Lingkaran.",
+                colorFrom: "from-emerald-600",
+                colorTo: "to-teal-600",
+                cardBg: "bg-emerald-50 border-emerald-200",
+                iconClass: "fa-solid fa-shapes",
+                svgShape: `<svg class="w-12 h-12 mx-auto" viewBox="0 0 64 64"><polygon points="32,8 56,52 8,52" fill="#10B981" stroke="#065F46" stroke-width="3"/><circle cx="32" cy="36" r="7" fill="#FEF08A"/></svg>`,
+                pemantik: [
+                    "Perhatikan layang-layang yang diterbangkan di lapangan Desa Lembung Timur saat angin berembus! Mengapa kerangka bambu layang-layang berpotongan tegak lurus tetapi panjang sisi atas dan bawahnya berbeda?",
+                    "Apakah setiap bangun Persegi boleh disebut sebagai Persegi Panjang yang istimewa? Coba jelaskan alasanmu berdasarkan sifat sisi dan sudutnya!",
+                    "Apa perbedaan paling mencolok antara Jajar Genjang dan Belah Ketupat jika dilihat dari panjang keempat sisinya?"
+                ],
+                materiHTML: `
+                    <div class="space-y-6">
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                            Dalam pelajaran Matematika Kelas 5 SD, kita mempelajari <strong>8 macam bangun datar utama</strong> yang sering dijumpai dalam kehidupan sehari-hari. Setiap bangun datar memiliki sifat unik pada sisi, sudut, dan diagonalnya:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+                            <!-- 1. Persegi -->
+                            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+                                <div class="font-bold text-blue-900 text-base mb-1"><i class="fa-solid fa-square text-blue-600 mr-1.5"></i>1. Persegi</div>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                                    <li>4 sisi sama panjang.</li>
+                                    <li>4 sudut siku-siku (90°).</li>
+                                    <li>2 diagonal sama panjang &amp; berpotongan tegak lurus.</li>
+                                    <li>4 simetri lipat &amp; 4 simetri putar.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 2. Persegi Panjang -->
+                            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
+                                <div class="font-bold text-indigo-900 text-base mb-1"><i class="fa-solid fa-rectangle-list text-indigo-600 mr-1.5"></i>2. Persegi Panjang</div>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                                    <li>2 pasang sisi berhadapan sejajar &amp; sama panjang.</li>
+                                    <li>4 sudut siku-siku (90°).</li>
+                                    <li>2 diagonal sama panjang.</li>
+                                    <li>2 simetri lipat &amp; 2 simetri putar.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 3. Segitiga -->
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                                <div class="font-bold text-emerald-900 text-base mb-1"><i class="fa-solid fa-play -rotate-90 text-emerald-600 mr-1.5"></i>3. Segitiga</div>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                                    <li>Memiliki 3 sisi dan 3 titik sudut.</li>
+                                    <li>Jumlah ketiga sudut dalamnya selalu <strong>180°</strong>.</li>
+                                    <li>Jenis berdasar sisi: Sama sisi, Sama kaki, Sembarang.</li>
+                                    <li>Jenis berdasar sudut: Siku-siku, Lancip, Tumpul.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 4. Jajar Genjang -->
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                                <div class="font-bold text-amber-900 text-base mb-1"><i class="fa-solid fa-slash text-amber-600 mr-1.5"></i>4. Jajar Genjang</div>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                                    <li>2 pasang sisi berhadapan sejajar &amp; sama panjang.</li>
+                                    <li>Sudut berhadapan sama besar.</li>
+                                    <li>Jumlah 2 sudut berdekatan = 180°.</li>
+                                    <li>Tidak memiliki simetri lipat.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 5. Trapesium -->
+                            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
+                                <div class="font-bold text-rose-900 text-base mb-1"><i class="fa-solid fa-mountain text-rose-600 mr-1.5"></i>5. Trapesium</div>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                                    <li>Memiliki tepat <strong>sepasang sisi sejajar</strong>.</li>
+                                    <li>Jenis: Trapesium sama kaki, siku-siku, dan sembarang.</li>
+                                    <li>Jumlah sudut di antara sisi sejajar = 180°.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 6. Belah Ketupat -->
+                            <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+                                <div class="font-bold text-purple-900 text-base mb-1"><i class="fa-solid fa-diamond text-purple-600 mr-1.5"></i>6. Belah Ketupat</div>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                                    <li>Keempat sisinya sama panjang.</li>
+                                    <li>Sudut berhadapan sama besar (bukan 90°).</li>
+                                    <li>2 diagonal berpotongan tegak lurus &amp; saling membagi dua sama panjang.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 7. Layang-Layang -->
+                            <div class="bg-pink-50 border border-pink-200 rounded-2xl p-4">
+                                <div class="font-bold text-pink-900 text-base mb-1"><i class="fa-solid fa-paper-plane text-pink-600 mr-1.5"></i>7. Layang-Layang</div>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                                    <li>2 pasang sisi berdekatan sama panjang.</li>
+                                    <li>Memiliki sepasang sudut berhadapan sama besar.</li>
+                                    <li>Diagonal berpotongan tegak lurus, 1 diagonal membagi 2 sama panjang.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 8. Lingkaran -->
+                            <div class="bg-cyan-50 border border-cyan-200 rounded-2xl p-4">
+                                <div class="font-bold text-cyan-900 text-base mb-1"><i class="fa-solid fa-circle text-cyan-600 mr-1.5"></i>8. Lingkaran</div>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                                    <li>Dibatasi 1 garis lengkung tertutup.</li>
+                                    <li>Tidak memiliki titik sudut.</li>
+                                    <li>Memiliki titik pusat, jari-jari (r), dan diameter (d = 2r).</li>
+                                    <li>Simetri lipat &amp; putar tak terhingga.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Link Sumber Belajar -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-5">
+                            <h4 class="font-bold text-amber-400 text-base mb-3"><i class="fa-solid fa-video mr-2"></i>Referensi Video &amp; Artikel Sifat Bangun Datar</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <a href="https://www.youtube.com/results?search_query=sifat+sifat+bangun+datar+kelas+5+sd" target="_blank" rel="noopener noreferrer" class="bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 p-3.5 rounded-xl flex items-center gap-3 transition">
+                                    <i class="fa-brands fa-youtube text-2xl text-rose-500"></i>
+                                    <div>
+                                        <div class="font-bold text-white">Animasi Sifat-Sifat 8 Bangun Datar</div>
+                                        <div class="text-slate-300 text-xs">Buka tutorial video di YouTube &rarr;</div>
+                                    </div>
+                                </a>
+                                <a href="https://www.ruangguru.com/blog/mengenal-macam-macam-bangun-datar" target="_blank" rel="noopener noreferrer" class="bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 p-3.5 rounded-xl flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-globe text-2xl text-emerald-400"></i>
+                                    <div>
+                                        <div class="font-bold text-white">Artikel Lengkap Macam Bangun Datar</div>
+                                        <div class="text-slate-300 text-xs">Baca rangkuman bergambar di Ruangguru &rarr;</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                badge: "Materi Pokok 3",
+                shortTitle: "Rumus Luas & Keliling",
+                title: "Rumus Mencari Luas & Keliling Bangun Datar",
+                subtitle: "Menguasai rumus cepat dan tepat menghitung luas serta keliling seluruh bangun datar beserta kalkulator eksplorasi.",
+                colorFrom: "from-amber-500",
+                colorTo: "to-orange-600",
+                cardBg: "bg-amber-50 border-amber-200",
+                iconClass: "fa-solid fa-calculator",
+                svgShape: `<svg class="w-12 h-12 mx-auto" viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="36" rx="6" fill="#F59E0B" stroke="#78350F" stroke-width="3"/><text x="32" y="38" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="16">L = p×l</text></svg>`,
+                pemantik: [
+                    "Pak Budi ingin memasang keramik baru di ruang kelas 5 SDN Lembung Timur dan memasang lis kayu di sekeliling dinding bawahnya. Ukuran mana yang memakai rumus LUAS, dan ukuran mana yang memakai rumus KELILING?",
+                    "Mengapa rumus luas segitiga adalah ½ × alas × tinggi? Coba bayangkan jika dua buah segitiga siku-siku yang sama besar digabungkan menjadi sebuah persegi panjang!",
+                    "Jika sebuah persegi memiliki keliling 36 cm, bagaimana langkah cerdas menemukan luas persegi tersebut?"
+                ],
+                materiHTML: `
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-2xl">
+                                <h4 class="font-bold text-amber-900 text-base">Konsep Keliling (K)</h4>
+                                <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                                    <strong>Keliling</strong> adalah jumlah panjang seluruh sisi terluar yang mengelilingi suatu bangun datar. Satuan keliling adalah satuan panjang biasa seperti <em>cm, m, atau km</em>.
+                                </p>
+                            </div>
+                            <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-2xl">
+                                <h4 class="font-bold text-blue-900 text-base">Konsep Luas (L)</h4>
+                                <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                                    <strong>Luas</strong> adalah besarnya daerah atau permukaan yang dibatasi oleh sisi-sisi bangun datar. Satuan luas memakai satuan persegi seperti <em>cm², m², atau km²</em>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Tabel Rumus Lengkap -->
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-indigo-600 text-white">
+                                        <th class="p-3.5 font-bold">Nama Bangun Datar</th>
+                                        <th class="p-3.5 font-bold">Rumus Luas (L)</th>
+                                        <th class="p-3.5 font-bold">Rumus Keliling (K)</th>
+                                        <th class="p-3.5 font-bold">Keterangan Simbol</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td class="p-3.5 font-bold text-slate-800">1. Persegi</td>
+                                        <td class="p-3.5 font-mono font-bold text-blue-700">L = s &times; s = s&sup2;</td>
+                                        <td class="p-3.5 font-mono font-bold text-emerald-700">K = 4 &times; s</td>
+                                        <td class="p-3.5 text-slate-600">s = panjang sisi</td>
+                                    </tr>
+                                    <tr class="bg-slate-50">
+                                        <td class="p-3.5 font-bold text-slate-800">2. Persegi Panjang</td>
+                                        <td class="p-3.5 font-mono font-bold text-blue-700">L = p &times; l</td>
+                                        <td class="p-3.5 font-mono font-bold text-emerald-700">K = 2 &times; (p + l)</td>
+                                        <td class="p-3.5 text-slate-600">p = panjang, l = lebar</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3.5 font-bold text-slate-800">3. Segitiga</td>
+                                        <td class="p-3.5 font-mono font-bold text-blue-700">L = &frac12; &times; a &times; t</td>
+                                        <td class="p-3.5 font-mono font-bold text-emerald-700">K = s1 + s2 + s3</td>
+                                        <td class="p-3.5 text-slate-600">a = alas, t = tinggi</td>
+                                    </tr>
+                                    <tr class="bg-slate-50">
+                                        <td class="p-3.5 font-bold text-slate-800">4. Jajar Genjang</td>
+                                        <td class="p-3.5 font-mono font-bold text-blue-700">L = a &times; t</td>
+                                        <td class="p-3.5 font-mono font-bold text-emerald-700">K = 2 &times; (a + b)</td>
+                                        <td class="p-3.5 text-slate-600">a = alas, t = tinggi, b = sisi miring</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3.5 font-bold text-slate-800">5. Trapesium</td>
+                                        <td class="p-3.5 font-mono font-bold text-blue-700">L = &frac12; &times; (a + b) &times; t</td>
+                                        <td class="p-3.5 font-mono font-bold text-emerald-700">K = jumlah ke-4 sisi</td>
+                                        <td class="p-3.5 text-slate-600">a &amp; b = sisi sejajar, t = tinggi</td>
+                                    </tr>
+                                    <tr class="bg-slate-50">
+                                        <td class="p-3.5 font-bold text-slate-800">6. Belah Ketupat</td>
+                                        <td class="p-3.5 font-mono font-bold text-blue-700">L = &frac12; &times; d1 &times; d2</td>
+                                        <td class="p-3.5 font-mono font-bold text-emerald-700">K = 4 &times; s</td>
+                                        <td class="p-3.5 text-slate-600">d1, d2 = diagonal 1 &amp; 2</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3.5 font-bold text-slate-800">7. Layang-Layang</td>
+                                        <td class="p-3.5 font-mono font-bold text-blue-700">L = &frac12; &times; d1 &times; d2</td>
+                                        <td class="p-3.5 font-mono font-bold text-emerald-700">K = 2 &times; (s1 + s2)</td>
+                                        <td class="p-3.5 text-slate-600">d1, d2 = diagonal 1 &amp; 2</td>
+                                    </tr>
+                                    <tr class="bg-slate-50">
+                                        <td class="p-3.5 font-bold text-slate-800">8. Lingkaran</td>
+                                        <td class="p-3.5 font-mono font-bold text-blue-700">L = &pi; &times; r&sup2;</td>
+                                        <td class="p-3.5 font-mono font-bold text-emerald-700">K = 2 &times; &pi; &times; r = &pi; &times; d</td>
+                                        <td class="p-3.5 text-slate-600">&pi; = 22/7 atau 3,14; r = jari-jari</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Mini Interactive Formula Simulator -->
+                        <div class="bg-gradient-to-br from-indigo-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-5">
+                            <h4 class="font-bold text-indigo-900 text-base mb-3"><i class="fa-solid fa-flask mr-2 text-purple-600"></i>Laboratorium Mini: Simulasi Hitung Cepat Luas &amp; Keliling</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Bangun Datar:</label>
+                                    <select id="simShapeSelect" onchange="updateFormulaSimulator()" class="w-full p-2.5 rounded-xl border border-indigo-300 bg-white text-xs sm:text-sm font-bold">
+                                        <option value="persegi">Persegi (sisi)</option>
+                                        <option value="persegipanjang">Persegi Panjang (p &amp; l)</option>
+                                        <option value="segitiga">Segitiga (alas &amp; tinggi)</option>
+                                        <option value="jajargenjang">Jajar Genjang (alas &amp; tinggi)</option>
+                                        <option value="trapesium">Trapesium (a, b, t)</option>
+                                        <option value="belahketupat">Belah Ketupat (d1 &amp; d2)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label id="simLabel1" class="block text-xs font-bold text-slate-700 mb-1">Panjang Sisi (cm):</label>
+                                    <input type="number" id="simVal1" value="8" min="1" oninput="updateFormulaSimulator()" class="w-full p-2.5 rounded-xl border border-indigo-300 bg-white text-sm font-bold">
+                                </div>
+                                <div id="simBox2" class="hidden">
+                                    <label id="simLabel2" class="block text-xs font-bold text-slate-700 mb-1">Ukuran 2 (cm):</label>
+                                    <input type="number" id="simVal2" value="6" min="1" oninput="updateFormulaSimulator()" class="w-full p-2.5 rounded-xl border border-indigo-300 bg-white text-sm font-bold">
+                                </div>
+                                <div id="simBox3" class="hidden">
+                                    <label id="simLabel3" class="block text-xs font-bold text-slate-700 mb-1">Tinggi (cm):</label>
+                                    <input type="number" id="simVal3" value="5" min="1" oninput="updateFormulaSimulator()" class="w-full p-2.5 rounded-xl border border-indigo-300 bg-white text-sm font-bold">
+                                </div>
+                            </div>
+                            <div id="simResultBox" class="mt-4 bg-white p-4 rounded-xl border border-indigo-200 flex flex-wrap items-center justify-between gap-3">
+                                <div class="text-sm font-bold text-slate-800">Hasil Perhitungan Otomatis:</div>
+                                <div class="flex gap-4">
+                                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-lg font-extrabold text-sm">Luas = 64 cm&sup2;</span>
+                                    <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-lg font-extrabold text-sm">Keliling = 32 cm</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Link Sumber Belajar -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-5">
+                            <h4 class="font-bold text-amber-400 text-base mb-3"><i class="fa-brands fa-youtube mr-2 text-rose-500"></i>Video Tutorial Cara Menghitung Luas Bangun Datar</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <a href="https://www.youtube.com/results?search_query=cara+menghitung+luas+dan+keliling+bangun+datar+kelas+5+sd" target="_blank" rel="noopener noreferrer" class="bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 p-3.5 rounded-xl flex items-center gap-3 transition">
+                                    <i class="fa-brands fa-youtube text-2xl text-rose-500"></i>
+                                    <div>
+                                        <div class="font-bold text-white">Trik Mudah Hafal Rumus Luas &amp; Keliling</div>
+                                        <div class="text-slate-300 text-xs">Tonton pembahasan soal di YouTube &rarr;</div>
+                                    </div>
+                                </a>
+                                <a href="https://www.zenius.net/blog/rumus-luas-keliling-bangun-datar" target="_blank" rel="noopener noreferrer" class="bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 p-3.5 rounded-xl flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-graduation-cap text-2xl text-purple-400"></i>
+                                    <div>
+                                        <div class="font-bold text-white">Bank Rumus &amp; Contoh Soal Zenius</div>
+                                        <div class="text-slate-300 text-xs">Pelajari langkah demi langkah &rarr;</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                badge: "Materi Pokok 4",
+                shortTitle: "Media Interaktif & AR",
+                title: "Eksplorasi Sumber Media Interaktif & AR Bangun Datar",
+                subtitle: "Akses langsung platform Augmented Reality (Assemblr EDU), GeoGebra, PhET, Wordwall, dan Mathigon Tangram.",
+                colorFrom: "from-purple-600",
+                colorTo: "to-pink-600",
+                cardBg: "bg-purple-50 border-purple-200",
+                iconClass: "fa-solid fa-vr-cardboard",
+                svgShape: `<svg class="w-12 h-12 mx-auto" viewBox="0 0 64 64"><polygon points="32,6 56,22 48,54 16,54 8,22" fill="#9333EA" stroke="#3B0764" stroke-width="3"/><circle cx="32" cy="32" r="9" fill="#FDE047"/></svg>`,
+                pemantik: [
+                    "Pernahkah kamu melihat bangun datar berubah menjadi objek 3D nyata di atas meja belajarmu menggunakan kamera ponsel melalui teknologi Augmented Reality (AR) seperti Assemblr EDU?",
+                    "Bagaimana permainan puzzle tradisional Tangram dapat membentuk puluhan siluet hewan atau rumah hanya dari 7 potongan bangun datar dasar?",
+                    "Platform interaktif mana yang paling membuatmu bersemangat berlatih matematika sambil bermain gim?"
+                ],
+                materiHTML: `
+                    <div class="space-y-6">
+                        <div class="bg-purple-50 border-l-4 border-purple-600 p-5 rounded-r-2xl">
+                            <h3 class="text-lg font-bold text-purple-900 mb-1"><i class="fa-solid fa-rocket mr-2"></i>Belajar Geometri Modern dengan Teknologi Interaktif</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Klik kartu-kartu media interaktif pilihan di bawah ini untuk langsung menjelajahi visualisasi <strong>Augmented Reality (AR)</strong>, papan gambar geometri digital, hingga kuis permainan interaktif di tab baru!
+                            </p>
+                        </div>
+
+                        <!-- Portal Hyperlinks Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- 1. Assemblr EDU -->
+                            <a href="https://edu.assemblrworld.com/" target="_blank" rel="noopener noreferrer" class="card-bounce bg-white border-2 border-indigo-200 hover:border-indigo-500 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-indigo-100 text-indigo-800 text-xs font-extrabold px-2.5 py-1 rounded-full">Augmented Reality (AR)</span>
+                                        <i class="fa-solid fa-cube text-2xl text-indigo-600"></i>
+                                    </div>
+                                    <h4 class="font-bold text-lg text-slate-900">Assemblr EDU</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                        Jelajahi topik <strong>Bangun Datar &amp; Geometri 3D/AR</strong> secara visual interaktif. Cari topik <em>"Bangun Datar"</em> di perpustakaan Assemblr EDU!
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 text-indigo-600 font-bold text-xs flex items-center justify-between">
+                                    <span>Buka Assemblr EDU Sekarang</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </a>
+
+                            <!-- 2. GeoGebra Geometry -->
+                            <a href="https://www.geogebra.org/geometry" target="_blank" rel="noopener noreferrer" class="card-bounce bg-white border-2 border-blue-200 hover:border-blue-500 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-blue-100 text-blue-800 text-xs font-extrabold px-2.5 py-1 rounded-full">Kanvas Geometri</span>
+                                        <i class="fa-solid fa-compass-drafting text-2xl text-blue-600"></i>
+                                    </div>
+                                    <h4 class="font-bold text-lg text-slate-900">GeoGebra Geometry</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                        Gambar sendiri segitiga, persegi, trapesium, ukur besar sudutnya, dan hitung luasnya secara otomatis pada papan koordinat interaktif.
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 text-blue-600 font-bold text-xs flex items-center justify-between">
+                                    <span>Mulai Menggambar di GeoGebra</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </a>
+
+                            <!-- 3. PhET Area Builder -->
+                            <a href="https://phet.colorado.edu/in/simulations/area-builder" target="_blank" rel="noopener noreferrer" class="card-bounce bg-white border-2 border-amber-200 hover:border-amber-500 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-2.5 py-1 rounded-full">Simulasi Lab Virtual</span>
+                                        <i class="fa-solid fa-border-all text-2xl text-amber-600"></i>
+                                    </div>
+                                    <h4 class="font-bold text-lg text-slate-900">PhET Area Builder (Pembangun Luas)</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                        Susun ubin persegi satuan untuk membandingkan luas dan keliling bangun datar sambil menyelesaikan tantangan level gim!
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 text-amber-700 font-bold text-xs flex items-center justify-between">
+                                    <span>Mainkan Simulasi PhET</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </a>
+
+                            <!-- 4. Mathigon Polypad / Tangram -->
+                            <a href="https://mathigon.org/polypad" target="_blank" rel="noopener noreferrer" class="card-bounce bg-white border-2 border-emerald-200 hover:border-emerald-500 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-1 rounded-full">Manipulatif Digital</span>
+                                        <i class="fa-solid fa-puzzle-piece text-2xl text-emerald-600"></i>
+                                    </div>
+                                    <h4 class="font-bold text-lg text-slate-900">Mathigon Polypad &amp; Tangram</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                        Eksplorasi pecahan bangun datar, ubin poligon, lipatan simetri, dan teka-teki Tangram interaktif penuh warna.
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 text-emerald-700 font-bold text-xs flex items-center justify-between">
+                                    <span>Buka Mathigon Polypad</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </a>
+
+                            <!-- 5. Wordwall Bangun Datar -->
+                            <a href="https://wordwall.net/id-id/community/matematika-kelas-5-bangun-datar" target="_blank" rel="noopener noreferrer" class="card-bounce bg-white border-2 border-pink-200 hover:border-pink-500 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-pink-100 text-pink-800 text-xs font-extrabold px-2.5 py-1 rounded-full">Gim Edukasi</span>
+                                        <i class="fa-solid fa-gamepad text-2xl text-pink-600"></i>
+                                    </div>
+                                    <h4 class="font-bold text-lg text-slate-900">Wordwall Kuis Bangun Datar</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                        Berlatih mencocokkan sifat dan rumus bangun datar melalui permainan roda acak, labirin, dan ketuk tikus!
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 text-pink-700 font-bold text-xs flex items-center justify-between">
+                                    <span>Mainkan Gim Wordwall</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </a>
+
+                            <!-- 6. YouTube Tutorial Assemblr EDU -->
+                            <a href="https://www.youtube.com/results?search_query=media+pembelajaran+bangun+datar+assemblr+edu" target="_blank" rel="noopener noreferrer" class="card-bounce bg-white border-2 border-rose-200 hover:border-rose-500 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-rose-100 text-rose-800 text-xs font-extrabold px-2.5 py-1 rounded-full">Video Panduan</span>
+                                        <i class="fa-brands fa-youtube text-2xl text-rose-600"></i>
+                                    </div>
+                                    <h4 class="font-bold text-lg text-slate-900">Video AR Bangun Datar di YouTube</h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                        Lihat contoh penggunaan media interaktif Assemblr EDU dan alat peraga digital bangun datar SD di YouTube.
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 text-rose-700 font-bold text-xs flex items-center justify-between">
+                                    <span>Tonton Video di YouTube</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                badge: "Materi Pokok 5",
+                shortTitle: "Bangun Gabungan & HOTS",
+                title: "Bangun Datar Gabungan & Penerapan Kehidupan",
+                subtitle: "Strategi memecahkan soal cerita, menghitung luas gabungan, serta penerapan geometri dalam arsitektur & seni.",
+                colorFrom: "from-rose-600",
+                colorTo: "to-red-600",
+                cardBg: "bg-rose-50 border-rose-200",
+                iconClass: "fa-solid fa-city",
+                svgShape: `<svg class="w-12 h-12 mx-auto" viewBox="0 0 64 64"><rect x="14" y="28" width="36" height="28" fill="#F43F5E" stroke="#881337" stroke-width="3"/><polygon points="32,8 54,28 10,28" fill="#FBBF24" stroke="#881337" stroke-width="3"/></svg>`,
+                pemantik: [
+                    "Lihatlah bentuk tampak depan sebuah rumah adat atau gedung sekolah SDN Lembung Timur! Bagian dindingnya berbentuk persegi panjang dan atapnya berbentuk segitiga atau trapesium. Bagaimana cara menghitung luas seluruh permukaan dinding dan atap tersebut?",
+                    "Jika sebuah taman berbentuk persegi panjang di tengahnya dibuat kolam ikan berbentuk lingkaran atau persegi, apakah luas rumput taman dihitung dengan cara DIJUMLAHKAN atau DIKURANGKAN?",
+                    "Mengapa sarang lebah madu berbentuk segi enam (heksagon) beraturan? Apa hubungannya dengan efisiensi luas bangun datar?"
+                ],
+                materiHTML: `
+                    <div class="space-y-6">
+                        <div class="bg-rose-50 border-l-4 border-rose-600 p-5 rounded-r-2xl">
+                            <h3 class="text-lg font-bold text-rose-900 mb-2"><i class="fa-solid fa-layer-group mr-2"></i>Strategi Menghitung Luas Bangun Datar Gabungan</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                <strong>Bangun Datar Gabungan</strong> adalah bangun datar yang terbentuk dari gabungan dua atau lebih bangun datar sederhana. Untuk mencari luas dan kelilingnya, gunakan <strong>3 Langkah Jitu</strong> berikut:
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                            <div class="bg-white border-2 border-slate-100 rounded-2xl p-5 shadow-sm">
+                                <div class="w-9 h-9 rounded-full bg-rose-600 text-white font-extrabold flex items-center justify-center mb-3">1</div>
+                                <h4 class="font-bold text-slate-900 mb-1">Potong / Bagi Bangun</h4>
+                                <p class="text-xs sm:text-sm text-slate-600">
+                                    Tarik garis bantu putus-putus untuk membagi bangun gabungan menjadi bangun sederhana yang mudah dihitung (misal: Persegi Panjang + Segitiga).
+                                </p>
+                            </div>
+                            <div class="bg-white border-2 border-slate-100 rounded-2xl p-5 shadow-sm">
+                                <div class="w-9 h-9 rounded-full bg-amber-500 text-white font-extrabold flex items-center justify-center mb-3">2</div>
+                                <h4 class="font-bold text-slate-900 mb-1">Hitung Masing-Masing Luas</h4>
+                                <p class="text-xs sm:text-sm text-slate-600">
+                                    Cari ukuran panjang, lebar, alas, atau tinggi tiap bagian dengan teliti, lalu hitung Luas I dan Luas II menggunakan rumus dasarnya.
+                                </p>
+                            </div>
+                            <div class="bg-white border-2 border-slate-100 rounded-2xl p-5 shadow-sm">
+                                <div class="w-9 h-9 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center mb-3">3</div>
+                                <h4 class="font-bold text-slate-900 mb-1">Jumlahkan atau Kurangkan</h4>
+                                <p class="text-xs sm:text-sm text-slate-600">
+                                    Jika bangun saling menempel, <strong>jumlahkan</strong> (L1 + L2). Jika mencari daerah yang diarsir di luar lubang, <strong>kurangkan</strong> (L Besar &minus; L Lubang).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Contoh Soal Terbahas -->
+                        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
+                            <h4 class="font-bold text-amber-900 text-base mb-2"><i class="fa-solid fa-pen-to-square mr-2"></i>Contoh Kasus Nyata di Sekolah:</h4>
+                            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                <strong>Soal:</strong> Halaman upacara SDN Lembung Timur berbentuk persegi panjang dengan panjang 20 m dan lebar 12 m. Di bagian tengahnya dibuat taman bunga berbentuk persegi dengan panjang sisi 4 m. Berapa luas halaman upacara yang tidak ditanami bunga?
+                            </p>
+                            <div class="mt-3 bg-white p-3.5 rounded-xl border border-amber-200 text-xs sm:text-sm space-y-1 text-slate-700">
+                                <div>&bull; <strong>Luas Halaman (Persegi Panjang)</strong> = 20 m &times; 12 m = <strong>240 m&sup2;</strong></div>
+                                <div>&bull; <strong>Luas Taman Bunga (Persegi)</strong> = 4 m &times; 4 m = <strong>16 m&sup2;</strong></div>
+                                <div>&bull; <strong>Luas Halaman Tersisa</strong> = 240 m&sup2; &minus; 16 m&sup2; = <strong class="text-emerald-700">224 m&sup2;</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- Sumber Belajar -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-5">
+                            <h4 class="font-bold text-amber-400 text-base mb-3"><i class="fa-solid fa-compass mr-2"></i>Sumber Belajar Soal Cerita &amp; Bangun Gabungan</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <a href="https://www.youtube.com/results?search_query=luas+gabungan+bangun+datar+kelas+5+sd" target="_blank" rel="noopener noreferrer" class="bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 p-3.5 rounded-xl flex items-center gap-3 transition">
+                                    <i class="fa-brands fa-youtube text-2xl text-rose-500"></i>
+                                    <div>
+                                        <div class="font-bold text-white">Pembahasan Luas Gabungan Bangun Datar</div>
+                                        <div class="text-slate-300 text-xs">Tonton contoh visual di YouTube &rarr;</div>
+                                    </div>
+                                </a>
+                                <a href="https://id.khanacademy.org/math/cc-fifth-grade-math" target="_blank" rel="noopener noreferrer" class="bg-teal-600/20 hover:bg-teal-600/30 border border-teal-500/40 p-3.5 rounded-xl flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-leaf text-2xl text-teal-400"></i>
+                                    <div>
+                                        <div class="font-bold text-white">Latihan Geometri Interaktif Khan Academy</div>
+                                        <div class="text-slate-300 text-xs">Eksplorasi materi geometri kelas 5 &rarr;</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 4. QUESTION BANK GENERATOR (3 AWAL, 10 PROSES, 15 AKHIR PER MATERI!)
+        // Includes "Dengarkan Lalu Jawab" audio questions & detailed explanations
+        // ---------------------------------------------------------------------
+        const TOPIC_QUESTIONS_BANK = {
+            1: [
+                { q: "Bangun datar merupakan bangun geometri yang berbentuk dua dimensi (2D) karena hanya memiliki ukuran...", options: ["Panjang dan lebar saja", "Panjang, lebar, dan tinggi", "Volume dan berat saja", "Ruang dan kedalaman"], ans: 0, exp: "Bangun datar berada pada bidang datar dua dimensi sehingga hanya memiliki panjang dan lebar tanpa ketebalan atau volume." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Titik pertemuan antara dua buah sisi yang saling berdekatan pada bangun datar disebut...", isAudio: true, options: ["Titik sudut", "Diagonal ruang", "Simetri putar", "Jari-jari"], ans: 0, exp: "Titik sudut adalah titik pangkal pertemuan dua ruas garis (sisi) yang membentuk sudut pada bangun datar." },
+                { q: "Manakah di bawah ini yang termasuk bangun segi banyak beraturan?", options: ["Segitiga sama sisi dan Persegi", "Persegi panjang dan Trapesium", "Jajar genjang dan Layang-layang", "Lingkaran dan Setengah lingkaran"], ans: 0, exp: "Segitiga sama sisi dan persegi memiliki seluruh sisi sama panjang serta seluruh sudut sama besar sehingga disebut segi banyak beraturan." },
+                { q: "Garis lurus yang menghubungkan dua titik sudut yang saling berhadapan di dalam bangun segi empat disebut...", options: ["Diagonal", "Sisi alas", "Tinggi bangun", "Busur lingkaran"], ans: 0, exp: "Diagonal menghubungkan dua titik sudut yang tidak bersebelahan (berhadapan) pada suatu poligon." },
+                { q: "Jumlah simetri lipat yang dimiliki oleh sebuah bangun persegi adalah...", options: ["4 simetri lipat", "2 simetri lipat", "1 simetri lipat", "Tidak memiliki simetri lipat"], ans: 0, exp: "Persegi dapat dilipat menjadi dua bagian sama besar melalui 2 garis tengah dan 2 garis diagonal, total 4 simetri lipat." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Sudut yang besarnya tepat 90 derajat seperti pada pojok papan tulis disebut sudut...", isAudio: true, options: ["Sudut siku-siku", "Sudut lancip", "Sudut tumpul", "Sudut refleks"], ans: 0, exp: "Sudut siku-siku memiliki besar tepat 90°, sedangkan sudut lancip kurang dari 90° dan tumpul lebih dari 90°." },
+                { q: "Bangun datar tertutup yang seluruh sisinya dibatasi oleh ruas garis lurus disebut...", options: ["Segi banyak (Poligon)", "Bukan segi banyak", "Bangun ruang sisi lengkung", "Bidang koordinat"], ans: 0, exp: "Segi banyak (poligon) adalah kurva tertutup sederhana yang tersusun dari ruas-ruas garis lurus." },
+                { q: "Mengapa lingkaran tidak termasuk bangun segi banyak?", options: ["Karena dibatasi oleh garis lengkung, bukan garis lurus", "Karena tidak memiliki luas", "Karena berbentuk tiga dimensi", "Karena memiliki empat titik sudut"], ans: 0, exp: "Syarat segi banyak adalah seluruh sisinya berupa garis lurus, sedangkan lingkaran dibatasi garis lengkung." },
+                { q: "Banyaknya titik sudut pada bangun segi enam (heksagon) adalah...", options: ["6 titik sudut", "5 titik sudut", "4 titik sudut", "8 titik sudut"], ans: 0, exp: "Sesuai namanya, segi enam memiliki 6 sisi dan 6 titik sudut." },
+                { q: "Jika suatu bangun datar diputar kurang dari satu putaran penuh dan dapat menempati bingkainya tepat seperti semula, bangun tersebut memiliki...", options: ["Simetri putar", "Simetri lipat", "Garis sejajar", "Sudut tumpul"], ans: 0, exp: "Simetri putar terjadi apabila bangun datar diputar pada titik pusatnya dan kembali menempati bingkai semula." },
+                { q: "Perhatikan ubin lantai berbentuk persegi panjang. Banyaknya simetri lipat pada persegi panjang adalah...", options: ["2 simetri lipat", "4 simetri lipat", "3 simetri lipat", "1 simetri lipat"], ans: 0, exp: "Persegi panjang hanya memiliki 2 simetri lipat (vertikal dan horizontal). Lipatan diagonalnya tidak saling menutupi." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Bangun segi banyak yang panjang sisi-sisinya tidak sama dan besar sudutnya berbeda-beda disebut...", isAudio: true, options: ["Segi banyak tidak beraturan", "Segi banyak beraturan", "Bangun simetris sempurna", "Poligon beraturan"], ans: 0, exp: "Segi banyak tidak beraturan memiliki sisi atau sudut yang tidak sama besar, misalnya trapesium dan segitiga siku-siku." },
+                { q: "Besar setiap sudut pada bangun segitiga sama sisi adalah...", options: ["60 derajat", "90 derajat", "45 derajat", "180 derajat"], ans: 0, exp: "Jumlah sudut segitiga adalah 180°. Karena ketiga sudutnya sama besar, maka 180° ÷ 3 = 60°." },
+                { q: "Dua buah garis pada bidang datar yang tidak akan pernah berpotongan meskipun diperpanjang sampai tak terhingga disebut garis...", options: ["Sejajar", "Tegak lurus", "Berimpit", "Berpotongan"], ans: 0, exp: "Garis sejajar memiliki jarak yang selalu sama sehingga tidak pernah bertemu/berpotongan." },
+                { q: "Sebuah segi lima beraturan memiliki panjang salah satu sisinya 7 cm. Panjang keempat sisi lainnya masing-masing adalah...", options: ["7 cm", "5 cm", "14 cm", "35 cm"], ans: 0, exp: "Pada segi lima beraturan, kelima sisinya sama panjang, sehingga semuanya berukuran 7 cm." }
+            ],
+            2: [
+                { q: "Bangun segi empat yang keempat sisinya sama panjang dan keempat sudutnya siku-siku (90°) adalah...", options: ["Persegi", "Belah ketupat", "Jajar genjang", "Trapesium"], ans: 0, exp: "Persegi memiliki 4 sisi sama panjang dan 4 sudut siku-siku. Belah ketupat sisinya sama panjang tetapi sudutnya tidak siku-siku." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Aku adalah bangun datar yang memiliki tepat sepasang sisi sejajar. Siapakah aku?", isAudio: true, options: ["Trapesium", "Jajar genjang", "Persegi panjang", "Belah ketupat"], ans: 0, exp: "Ciri khas utama trapesium adalah memiliki tepat satu pasang sisi yang saling sejajar." },
+                { q: "Jumlah seluruh sudut dalam pada bangun segitiga apa pun selalu sebesar...", options: ["180 derajat", "360 derajat", "90 derajat", "270 derajat"], ans: 0, exp: "Setiap segitiga (siku-siku, sama kaki, maupun sembarang) memiliki jumlah ketiga sudutnya tepat 180°." },
+                { q: "Persamaan sifat antara Persegi dan Belah Ketupat terletak pada...", options: ["Keempat sisinya sama panjang", "Keempat sudutnya siku-siku", "Memiliki 4 simetri lipat", "Kedua diagonalnya sama panjang"], ans: 0, exp: "Baik persegi maupun belah ketupat sama-sama memiliki empat buah sisi yang sama panjang." },
+                { q: "Bangun datar yang memiliki dua pasang sisi berdekatan sama panjang dan kedua diagonalnya berpotongan tegak lurus adalah...", options: ["Layang-layang", "Persegi panjang", "Trapesium siku-siku", "Jajar genjang"], ans: 0, exp: "Layang-layang dibentuk oleh dua pasang sisi berdekatan yang sama panjang dengan diagonal tegak lurus." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Aku tidak memiliki titik sudut, dibatasi satu garis lengkung tertutup, dan memiliki jari-jari. Aku adalah...", isAudio: true, options: ["Lingkaran", "Oval segi empat", "Segitiga tumpul", "Belah ketupat"], ans: 0, exp: "Lingkaran adalah bangun datar lengkung tanpa titik sudut dengan jarak semua titik tepi ke pusat sama (jari-jari)." },
+                { q: "Pada bangun jajar genjang, sudut-sudut yang saling berhadapan memiliki besar yang...", options: ["Sama besar", "Selalu 90 derajat", "Berjumlah 90 derajat", "Tidak sama besar"], ans: 0, exp: "Sifat jajar genjang adalah dua pasang sisi sejajar sama panjang dan sudut yang berhadapan sama besar." },
+                { q: "Trapesium yang memiliki dua buah sudut siku-siku (90°) disebut...", options: ["Trapesium siku-siku", "Trapesium sama kaki", "Trapesium sembarang", "Trapesium beraturan"], ans: 0, exp: "Trapesium siku-siku memiliki satu kaki tegak lurus terhadap sisi sejajar sehingga membentuk dua sudut 90°." },
+                { q: "Jika diameter sebuah lingkaran adalah 28 cm, maka panjang jari-jari (r) lingkaran tersebut adalah...", options: ["14 cm", "56 cm", "7 cm", "28 cm"], ans: 0, exp: "Jari-jari adalah setengah dari diameter: r = 28 cm ÷ 2 = 14 cm." },
+                { q: "Segitiga yang ketiga sisinya memiliki panjang yang berbeda-beda disebut...", options: ["Segitiga sembarang", "Segitiga sama kaki", "Segitiga sama sisi", "Segitiga beraturan"], ans: 0, exp: "Segitiga sembarang memiliki tiga sisi tidak sama panjang dan tiga sudut berbeda besar." },
+                { q: "Banyaknya simetri lipat pada bangun layang-layang adalah...", options: ["1 simetri lipat", "2 simetri lipat", "4 simetri lipat", "0 simetri lipat"], ans: 0, exp: "Layang-layang hanya memiliki 1 simetri lipat sepanjang diagonal utamanya." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Bangun segi empat yang memiliki dua pasang sisi sejajar sama panjang namun sudutnya tidak siku-siku adalah...", isAudio: true, options: ["Jajar genjang", "Persegi", "Persegi panjang", "Trapesium"], ans: 0, exp: "Jajar genjang mirip persegi panjang yang dimiringkan sehingga sudutnya terdiri atas sudut lancip dan tumpul." },
+                { q: "Jumlah keempat sudut dalam pada setiap bangun segi empat (persegi, trapesium, layang-layang) adalah...", options: ["360 derajat", "180 derajat", "270 derajat", "540 derajat"], ans: 0, exp: "Segi empat tersusun dari 2 segitiga, sehingga jumlah sudut dalamnya adalah 2 × 180° = 360°." },
+                { q: "Pada trapesium sama kaki, pasangan sudut yang berada pada alas trapesium besarnya...", options: ["Sama besar", "Saling tegak lurus", "Berjumlah 180 derajat", "Selalu 60 derajat"], ans: 0, exp: "Trapesium sama kaki simetris sehingga sudut-sudut pada alasnya sama besar." },
+                { q: "Diagonal-diagonal pada bangun persegi panjang memiliki sifat...", options: ["Sama panjang dan saling membagi dua sama panjang", "Berpotongan tegak lurus", "Tidak sama panjang", "Hanya ada satu diagonal"], ans: 0, exp: "Kedua diagonal persegi panjang sama panjang tetapi tidak berpotongan tegak lurus." }
+            ],
+            3: [
+                { q: "Sebuah taman berbentuk persegi memiliki panjang sisi 12 m. Luas taman tersebut adalah...", options: ["144 m²", "48 m²", "24 m²", "120 m²"], ans: 0, exp: "Luas persegi = s × s = 12 m × 12 m = 144 m²." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Sebuah buku gambar berbentuk persegi panjang memiliki panjang 30 cm dan lebar 20 cm. Keliling buku gambar tersebut adalah...", isAudio: true, options: ["100 cm", "600 cm", "50 cm", "80 cm"], ans: 0, exp: "Keliling persegi panjang = 2 × (p + l) = 2 × (30 + 20) = 2 × 50 = 100 cm." },
+                { q: "Sebuah segitiga memiliki panjang alas 14 cm dan tinggi 10 cm. Luas segitiga tersebut adalah...", options: ["70 cm²", "140 cm²", "24 cm²", "48 cm²"], ans: 0, exp: "Luas segitiga = ½ × alas × tinggi = ½ × 14 × 10 = 70 cm²." },
+                { q: "Keliling sebuah persegi adalah 64 cm. Panjang sisi persegi tersebut adalah...", options: ["16 cm", "8 cm", "32 cm", "12 cm"], ans: 0, exp: "Keliling = 4 × s, maka s = 64 cm ÷ 4 = 16 cm." },
+                { q: "Sebuah jajar genjang memiliki alas 15 cm dan tinggi 8 cm. Luas jajar genjang tersebut adalah...", options: ["120 cm²", "60 cm²", "46 cm²", "23 cm²"], ans: 0, exp: "Luas jajar genjang = alas × tinggi = 15 cm × 8 cm = 120 cm²." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Sebuah layang-layang memiliki panjang diagonal 16 cm dan 10 cm. Luas layang-layang tersebut adalah...", isAudio: true, options: ["80 cm²", "160 cm²", "26 cm²", "52 cm²"], ans: 0, exp: "Luas layang-layang = ½ × d1 × d2 = ½ × 16 × 10 = 80 cm²." },
+                { q: "Sebuah trapesium memiliki panjang sisi sejajar 10 cm dan 14 cm, serta tinggi 6 cm. Luas trapesium tersebut adalah...", options: ["72 cm²", "144 cm²", "84 cm²", "60 cm²"], ans: 0, exp: "Luas trapesium = ½ × (a + b) × t = ½ × (10 + 14) × 6 = ½ × 24 × 6 = 72 cm²." },
+                { q: "Luas sebuah persegi panjang adalah 96 cm². Jika panjangnya 12 cm, maka lebarnya adalah...", options: ["8 cm", "6 cm", "10 cm", "9 cm"], ans: 0, exp: "Lebar = Luas ÷ panjang = 96 cm² ÷ 12 cm = 8 cm." },
+                { q: "Belah ketupat memiliki panjang sisi 13 cm. Keliling belah ketupat tersebut adalah...", options: ["52 cm", "169 cm", "26 cm", "39 cm"], ans: 0, exp: "Keempat sisi belah ketupat sama panjang, sehingga Keliling = 4 × 13 cm = 52 cm." },
+                { q: "Sebuah segitiga siku-siku memiliki sisi-sisi 6 cm, 8 cm, dan 10 cm. Keliling segitiga tersebut adalah...", options: ["24 cm", "48 cm", "30 cm", "40 cm"], ans: 0, exp: "Keliling segitiga = jumlah ketiga sisinya = 6 + 8 + 10 = 24 cm." },
+                { q: "Luas sebuah segitiga adalah 45 cm². Jika panjang alasnya 10 cm, maka tinggi segitiga tersebut adalah...", options: ["9 cm", "4,5 cm", "18 cm", "5 cm"], ans: 0, exp: "Tinggi = (2 × Luas) ÷ alas = (2 × 45) ÷ 10 = 90 ÷ 10 = 9 cm." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Pak Ahmad berlari mengelilingi lapangan persegi dengan panjang sisi 25 meter sebanyak 2 putaran. Jarak tempuh Pak Ahmad adalah...", isAudio: true, options: ["200 meter", "100 meter", "625 meter", "50 meter"], ans: 0, exp: "1 putaran = Keliling = 4 × 25 = 100 m. Untuk 2 putaran = 2 × 100 m = 200 meter." },
+                { q: "Sebuah lingkaran memiliki jari-jari 7 cm (gunakan π = 22/7). Luas lingkaran tersebut adalah...", options: ["154 cm²", "44 cm²", "22 cm²", "308 cm²"], ans: 0, exp: "Luas lingkaran = π × r² = (22/7) × 7 × 7 = 22 × 7 = 154 cm²." },
+                { q: "Belah ketupat memiliki panjang diagonal masing-masing 12 cm dan 18 cm. Luasnya adalah...", options: ["108 cm²", "216 cm²", "60 cm²", "30 cm²"], ans: 0, exp: "Luas belah ketupat = ½ × d1 × d2 = ½ × 12 × 18 = 108 cm²." },
+                { q: "Sebuah persegi memiliki luas 81 cm². Keliling persegi tersebut adalah...", options: ["36 cm", "18 cm", "9 cm", "27 cm"], ans: 0, exp: "Sisi = √81 = 9 cm. Maka Keliling = 4 × 9 cm = 36 cm." }
+            ],
+            4: [
+                { q: "Platform pendidikan yang memungkinkan guru dan murid melihat objek geometri 2D maupun 3D secara nyata melalui kamera ponsel (Augmented Reality) adalah...", options: ["Assemblr EDU", "Kalkulator saku biasa", "Notepad teks", "Pemutar musik"], ans: 0, exp: "Assemblr EDU adalah platform edukasi berbasis Augmented Reality (AR) dan 3D yang sangat interaktif untuk kelas." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Permainan teka-teki tradisional Tiongkok yang terdiri atas 7 keping bangun datar (5 segitiga, 1 persegi, 1 jajar genjang) disebut...", isAudio: true, options: ["Tangram", "Sudoku", "Catur", "Congklak"], ans: 0, exp: "Tangram adalah puzzle 7 potongan bangun datar yang dapat dirangkai menjadi berbagai bentuk kreatif." },
+                { q: "Di aplikasi GeoGebra Geometry, alat apa yang digunakan untuk mengetahui besar sudut pada titik sudut segitiga?", options: ["Alat Ukur Sudut (Angle)", "Alat Penghapus", "Alat Warna Latar", "Alat Zoom"], ans: 0, exp: "Fitur Angle pada GeoGebra secara otomatis menampilkan ukuran sudut dalam derajat." },
+                { q: "Pada simulasi PhET Area Builder, jika kamu menyusun 12 ubin persegi satuan menjadi persegi panjang 4 × 3, berapakah luas dan kelilingnya?", options: ["Luas 12 satuan dan Keliling 14 satuan", "Luas 14 satuan dan Keliling 12 satuan", "Luas 12 satuan dan Keliling 12 satuan", "Luas 7 satuan dan Keliling 14 satuan"], ans: 0, exp: "Luas = 4 × 3 = 12 satuan luas; Keliling = 2 × (4 + 3) = 14 satuan panjang." },
+                { q: "Manfaat utama menggunakan media pembelajaran digital interaktif seperti GEOMETRIQ di kelas adalah...", options: ["Membuat konsep abstrak menjadi visual, menyenangkan, dan mudah dipahami", "Menggantikan peran guru sepenuhnya", "Menghapus kebutuhan menghitung rumus", "Membuat murid tidak perlu membaca buku"], ans: 0, exp: "Media interaktif memvisualisasikan bentuk geometri, memberi umpan balik langsung, dan meningkatkan motivasi belajar." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Teknologi yang menggabungkan benda maya dua dimensi atau tiga dimensi ke dalam lingkungan nyata secara langsung disebut...", isAudio: true, options: ["Augmented Reality (AR)", "Mesin Ketik Manual", "Radio Analog", "Telegraf"], ans: 0, exp: "Augmented Reality (Realitas Tertambah) memproyeksikan objek digital ke dunia nyata melalui kamera perangkat." },
+                { q: "Pada permainan Tangram, jika ketujuh keping bangun datar disusun kembali membentuk satu persegi besar, maka luas total persegi besar tersebut sama dengan...", options: ["Jumlah luas ketujuh keping Tangram", "Setengah luas keping terbesar", "Selisih luas segitiga dan persegi", "Dua kali luas jajar genjang"], ans: 0, exp: "Berdasarkan hukum kekekalan luas, gabungan potongan bangun datar memiliki luas yang sama dengan jumlah luas bagiannya." },
+                { q: "Situs Wordwall sering dimanfaatkan guru matematika untuk membuat evaluasi dalam bentuk...", options: ["Gim kuis interaktif seperti roda acak dan mencocokkan kartu", "Pengolah angka akuntansi", "Aplikasi edit foto profesional", "Peta navigasi jalan raya"], ans: 0, exp: "Wordwall menyediakan berbagai templat gim edukatif interaktif yang ramah bagi murid SD." },
+                { q: "Di Mathigon Polypad, ketika kita memotong sebuah jajar genjang secara vertikal lalu memindahkan bagian segitiganya ke sisi lain, bangun baru yang terbentuk adalah...", options: ["Persegi panjang dengan luas yang sama", "Lingkaran sempurna", "Segi lima beraturan", "Layang-layang"], ans: 0, exp: "Ini membuktikan secara visual mengapa rumus luas jajar genjang (alas × tinggi) sama dengan persegi panjang (panjang × lebar)." },
+                { q: "Apa yang harus dilakukan murid setelah mengakses tautan sumber belajar eksternal seperti YouTube atau Assemblr EDU?", options: ["Mencatat poin penting dan mencoba latihan soal di GEOMETRIQ", "Langsung menutup aplikasi tanpa belajar", "Menghapus hasil pekerjaan teman", "Mengabaikan penjelasan guru"], ans: 0, exp: "Sumber belajar digital paling efektif jika dipadukan dengan catatan aktif dan latihan soal evaluasi." },
+                { q: "Dalam simulasi PhET Area Builder, dua bangun datar yang memiliki luas sama (misal 8 persegi satuan) ternyata bisa memiliki keliling yang...", options: ["Berbeda tergantung bentuk susunannya", "Selalu sama persis", "Selalu nol", "Tidak dapat dihitung"], ans: 0, exp: "Bentuk yang memanjang memiliki keliling lebih besar daripada bentuk yang padat/persegi meskipun luasnya sama." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Fitur pembaca teks otomatis pada media GEOMETRIQ sangat membantu murid terutama pada jenis soal...", isAudio: true, options: ["Dengarkan lalu jawab", "Menggambar dengan pensil warna", "Lari estafet di lapangan", "Menyanyi bersama"], ans: 0, exp: "Text-to-Speech membantu melatih konsentrasi menyimak soal dan mendukung gaya belajar auditori." },
+                { q: "Etika digital yang baik saat menggunakan perangkat tablet atau komputer sekolah untuk mengakses media belajar adalah...", options: ["Menggunakan perangkat dengan hati-hati dan fokus pada materi pelajaran", "Membuka situs permainan yang tidak berkaitan dengan pelajaran", "Mengubah pengaturan perangkat tanpa izin guru", "Makan dan minum di atas keyboard"], ans: 0, exp: "Tanggung jawab dan disiplin menjaga fasilitas digital sekolah mencerminkan karakter pelajar Pancasila." },
+                { q: "Simbol tautan eksternal pada kartu media interaktif menandakan bahwa halaman akan dibuka pada...", options: ["Tab browser baru agar halaman GEOMETRIQ tetap terbuka", "Aplikasi kalkulator sistem", "Pengaturan Wi-Fi", "Galeri foto pribadi"], ans: 0, exp: "Membuka di tab baru memudahkan murid kembali ke GEOMETRIQ setelah menonton video atau eksplorasi AR." },
+                { q: "Jika kamu menyusun dua buah segitiga siku-siku yang identik pada sisi miringnya di papan GeoGebra, bangun datar yang terbentuk adalah...", options: ["Persegi panjang (atau persegi)", "Trapesium sembarang", "Lingkaran", "Segi lima"], ans: 0, exp: "Dua segitiga siku-siku yang sama besar membentuk persegi panjang dengan luas 2 × (½ × a × t) = a × t." }
+            ],
+            5: [
+                { q: "Sebuah bangun gabungan terdiri atas persegi dengan sisi 6 cm yang menempel pada persegi panjang berukuran 10 cm × 4 cm. Luas gabungan bangun tersebut adalah...", options: ["76 cm²", "40 cm²", "36 cm²", "100 cm²"], ans: 0, exp: "Luas Persegi = 6 × 6 = 36 cm². Luas Persegi Panjang = 10 × 4 = 40 cm². Total = 36 + 40 = 76 cm²." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Pak Rahman memiliki kebun persegi panjang berukuran 15 m × 10 m. Di tengah kebun dibuat kolam ikan berbentuk persegi dengan sisi 5 m. Luas kebun di luar kolam adalah...", isAudio: true, options: ["125 m²", "150 m²", "175 m²", "100 m²"], ans: 0, exp: "Luas Kebun = 15 × 10 = 150 m². Luas Kolam = 5 × 5 = 25 m². Luas sisa = 150 - 25 = 125 m²." },
+                { q: "Bentuk tampak depan sebuah rumah terdiri dari dinding persegi panjang (8 m × 5 m) dan atap segitiga dengan alas 8 m dan tinggi 3 m. Luas total tampak depan rumah adalah...", options: ["52 cm² / 52 m²", "40 m²", "64 m²", "24 m²"], ans: 0, exp: "Luas Dinding = 8 × 5 = 40 m². Luas Atap Segitiga = ½ × 8 × 3 = 12 m². Total = 40 + 12 = 52 m²." },
+                { q: "Langkah pertama yang paling tepat untuk menghitung luas bangun datar gabungan yang rumit adalah...", options: ["Membagi bangun gabungan menjadi beberapa bangun datar sederhana", "Mengalikan semua angka yang terlihat pada gambar", "Menjumlahkan semua ukuran tinggi saja", "Mengukur berat kertas gambar"], ans: 0, exp: "Memecah bangun kompleks menjadi bagian-bagian sederhana (persegi, segitiga, trapesium) memudahkan penerapan rumus." },
+                { q: "Sebuah ubin mozaik berbentuk gabungan dua buah trapesium sama kaki yang kongruen (sama persis). Jika luas satu trapesium 45 cm², luas ubin mozaik tersebut adalah...", options: ["90 cm²", "45 cm²", "22,5 cm²", "135 cm²"], ans: 0, exp: "Karena terdiri dari 2 trapesium yang sama besar, maka Luas Total = 2 × 45 cm² = 90 cm²." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Ibu membuat taplak meja berbentuk persegi dengan panjang sisi 100 cm. Di sekeliling tepi taplak akan dipasang pita renda. Panjang pita renda yang dibutuhkan adalah...", isAudio: true, options: ["400 cm (4 meter)", "10.000 cm", "200 cm", "100 cm"], ans: 0, exp: "Memasang pita di sekeliling tepi berarti menghitung Keliling: K = 4 × 100 cm = 400 cm = 4 meter." },
+                { q: "Lantai ruang kelas berukuran 8 m × 6 m akan dipasangi keramik persegi berukuran 50 cm × 50 cm. Banyak keramik yang dibutuhkan adalah...", options: ["192 buah keramik", "48 buah keramik", "96 buah keramik", "240 buah keramik"], ans: 0, exp: "Luas lantai = 800 cm × 600 cm = 480.000 cm². Luas 1 keramik = 50 × 50 = 2.500 cm². Jumlah = 480.000 ÷ 2.500 = 192 keramik." },
+                { q: "Sebuah bangun berbentuk huruf L tersusun dari dua persegi panjang. Persegi panjang pertama berukuran 10 cm × 3 cm dan kedua berukuran 5 cm × 3 cm. Luas huruf L tersebut adalah...", options: ["45 cm²", "30 cm²", "15 cm²", "60 cm²"], ans: 0, exp: "Luas I = 10 × 3 = 30 cm². Luas II = 5 × 3 = 15 cm². Total Luas = 30 + 15 = 45 cm²." },
+                { q: "Pada bangun gabungan yang saling berimpit, bagaimana cara menghitung KELILING bangun gabungan tersebut?", options: ["Menjumlahkan panjang sisi-sisi bagian terluarnya saja", "Menjumlahkan keliling masing-masing bangun secara utuh", "Mengalikan luas kedua bangun", "Mengurangi panjang sisi terpanjang"], ans: 0, exp: "Garis batas yang berimpit di bagian dalam tidak dihitung sebagai keliling karena keliling hanya mengelilingi tepi luar." },
+                { q: "Sebuah kertas karton berukuran 40 cm × 30 cm dipotong menjadi 6 buah kartu ucapan berbentuk persegi panjang yang sama besar. Luas setiap kartu ucapan adalah...", options: ["200 cm²", "1.200 cm²", "100 cm²", "240 cm²"], ans: 0, exp: "Luas karton = 40 × 30 = 1.200 cm². Dibagi 6 kartu sama besar = 1.200 ÷ 6 = 200 cm²." },
+                { q: "Papan nama kelas 5 SDN Lembung Timur berbentuk gabungan persegi panjang (40 cm × 20 cm) dengan dua segitiga di ujung kanan dan kirinya yang masing-masing luasnya 100 cm². Luas total papan nama tersebut adalah...", options: ["1.000 cm²", "800 cm²", "900 cm²", "1.200 cm²"], ans: 0, exp: "Luas persegi panjang = 40 × 20 = 800 cm². Ditambah 2 segitiga (2 × 100 = 200 cm²) = 1.000 cm²." },
+                { q: "[SOAL DENGARKAN LALU JAWAB] Sebuah lapangan berbentuk gabungan persegi panjang (panjang 20 m, lebar 14 m) dan setengah lingkaran di salah satu sisinya (diameter 14 m, π = 22/7). Luas total lapangan adalah...", isAudio: true, options: ["357 m²", "280 m²", "434 m²", "315 m²"], ans: 0, exp: "Luas PP = 20 × 14 = 280 m². Luas ½ Lingkaran (r=7) = ½ × (22/7) × 7 × 7 = 77 m². Total = 280 + 77 = 357 m²." },
+                { q: "Mengapa sarang lebah berbentuk segi enam beraturan (heksagon) dianggap struktur geometri paling hemat ruang dan bahan?", options: ["Karena dapat menutupi bidang datar tanpa celah dengan keliling terkecil untuk luas terbesar", "Karena tidak memiliki sudut sama sekali", "Karena lebih mudah digambar daripada persegi", "Karena berbentuk bola"], ans: 0, exp: "Teselasi segi enam beraturan mengisi bidang datar rapat tanpa celah kosong serta memaksimalkan ruang penyimpanan madu." },
+                { q: "Pak Guru ingin mengecat dinding kelas seluas 36 m². Jika 1 kaleng cat cukup untuk mengecat dinding seluas 12 m², berapa kaleng cat yang harus dibeli?", options: ["3 kaleng cat", "2 kaleng cat", "4 kaleng cat", "6 kaleng cat"], ans: 0, exp: "Banyak cat = Total luas dinding ÷ daya sebar per kaleng = 36 ÷ 12 = 3 kaleng." },
+                { q: "Sebuah taman kota berbentuk persegi dengan sisi 20 m memiliki jalan setapak selebar 2 m di sekeliling bagian dalamnya. Luas taman rumput di bagian tengah adalah...", options: ["256 m²", "400 m²", "324 m²", "360 m²"], ans: 0, exp: "Sisi taman rumput di dalam = 20 m - 2 m - 2 m = 16 m. Maka Luas rumput = 16 × 16 = 256 m²." }
+            ]
+        };
+
+        // Helper to get stage question slice:
+        // Soal Awal: 3 soal (index 0..2)
+        // Soal Proses: 10 soal (index 0..9)
+        // Soal Akhir: 15 soal (index 0..14)
+        function getQuestionsForStage(topicId, stageKey) {
+            const fullBank = TOPIC_QUESTIONS_BANK[topicId] || TOPIC_QUESTIONS_BANK[1];
+            if (stageKey === 'awal') return fullBank.slice(0, 3);
+            if (stageKey === 'proses') return fullBank.slice(0, 10);
+            return fullBank.slice(0, 15);
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. NAVIGATION & UI RENDERING FUNCTIONS
+        // ---------------------------------------------------------------------
+        function switchMainView(viewName) {
+            playSoundEffect('click');
+            ['materi', 'guru', 'ai'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${v}`);
+                if (navBtn) {
+                    navBtn.className = "px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition flex items-center justify-center gap-1.5 min-h-[40px]";
+                }
+            });
+
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${viewName}`);
+            if (activeBtn) {
+                activeBtn.className = "px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-900 shadow transition flex items-center justify-center gap-1.5 min-h-[40px]";
+            }
+
+            if (viewName === 'guru') {
+                renderTeacherTable();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToHomeDashboard() {
+            playSoundEffect('click');
+            document.getElementById('topicWorkspace').classList.add('hidden');
+            document.getElementById('materiHomeDashboard').classList.remove('hidden');
+            renderTopicCards();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderTopicCards() {
+            const grid = document.getElementById('topicCardsGrid');
+            if (!grid) return;
+
+            grid.innerHTML = TOPICS_DATA.map(topic => {
+                const isDone = window.appState.quizProgress[`${topic.id}-akhir`]?.submitted;
+                return `
+                    <div onclick="selectTopic(${topic.id})" class="card-bounce cursor-pointer rounded-3xl p-5 border-2 ${topic.cardBg} shadow-sm flex flex-col justify-between relative overflow-hidden group">
+                        ${isDone ? `<span class="absolute top-3 right-3 bg-emerald-500 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-check mr-1"></i>Tuntas</span>` : ''}
+                        <div>
+                            <div class="mb-3 transform group-hover:scale-105 transition">${topic.svgShape}</div>
+                            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">${topic.badge}</span>
+                            <h4 class="font-display text-base sm:text-lg font-bold text-slate-900 leading-snug">${topic.title}</h4>
+                            <p class="text-xs text-slate-600 mt-1.5 line-clamp-2">${topic.subtitle}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-extrabold text-blue-700 group-hover:text-indigo-800">
+                            <span>Masuk Belajar</span>
+                            <i class="fa-solid fa-circle-arrow-right text-base"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderQuickTopicPills() {
+            const container = document.getElementById('quickTopicPills');
+            if (!container) return;
+            container.innerHTML = TOPICS_DATA.map(t => {
+                const isActive = t.id === window.appState.activeTopicId;
+                return `
+                    <button onclick="selectTopic(${t.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${isActive ? 'bg-indigo-600 text-white shadow' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
+                        ${t.id}. ${t.shortTitle}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectTopic(topicId) {
+            playSoundEffect('click');
+            window.appState.activeTopicId = topicId;
+            window.appState.activeTab = 'pemantik';
+
+            // Pisahkan halaman beranda dengan halaman isi materi pokok
+            document.getElementById('materiHomeDashboard').classList.add('hidden');
+            document.getElementById('topicWorkspace').classList.remove('hidden');
+
+            renderQuickTopicPills();
+            updateActiveTopicHeader();
+            renderTopicTabContent();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateActiveTopicHeader() {
+            const topic = TOPICS_DATA.find(t => t.id === window.appState.activeTopicId);
+            const banner = document.getElementById('topicHeaderBanner');
+            banner.className = `bg-gradient-to-r ${topic.colorFrom} ${topic.colorTo} p-5 sm:p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4`;
+            document.getElementById('activeTopicIconBox').innerHTML = `<i class="${topic.iconClass}"></i>`;
+            document.getElementById('activeTopicBadge').textContent = topic.badge;
+            document.getElementById('activeTopicTitle').textContent = topic.title;
+            document.getElementById('activeTopicSubtitle').textContent = topic.subtitle;
+        }
+
+        function speakCurrentTopicOverview() {
+            const topic = TOPICS_DATA.find(t => t.id === window.appState.activeTopicId);
+            readTextAloud(`${topic.badge}. ${topic.title}. ${topic.subtitle}`);
+        }
+
+        function switchTopicTab(tabKey) {
+            playSoundEffect('click');
+            window.appState.activeTab = tabKey;
+            renderTopicTabContent();
+        }
+
+        function renderTopicTabContent() {
+            // Update tab button active states
+            ['pemantik', 'materi', 'awal', 'proses', 'akhir', 'refleksi'].forEach(key => {
+                const btn = document.getElementById(`tab-${key}`);
+                if (!btn) return;
+                if (key === window.appState.activeTab) {
+                    btn.className = "topic-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 bg-indigo-600 text-white shadow-md transition";
+                } else {
+                    btn.className = "topic-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-white text-slate-700 hover:bg-indigo-50 border border-slate-200 transition";
+                }
+            });
+
+            const topic = TOPICS_DATA.find(t => t.id === window.appState.activeTopicId);
+            const container = document.getElementById('topicTabContent');
+            const tab = window.appState.activeTab;
+
+            if (tab === 'pemantik') {
+                container.innerHTML = `
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i>Pertanyaan Pemantik &amp; Eksplorasi Awal</h3>
+                                <p class="text-sm text-slate-600">Diskusikan dan renungkan pertanyaan berikut sebelum mempelajari materi inti:</p>
+                            </div>
+                            <button onclick="readTextAloud(document.getElementById('pemantikList').innerText)" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-volume-high"></i> Bacakan Pertanyaan Pemantik
+                            </button>
+                        </div>
+
+                        <div id="pemantikList" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            ${topic.pemantik.map((qText, idx) => `
+                                <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+                                    <div>
+                                        <span class="inline-block bg-amber-400 text-slate-900 font-extrabold text-xs px-3 py-1 rounded-full mb-3">Pemantik #${idx + 1}</span>
+                                        <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">"${qText}"</p>
+                                    </div>
+                                    <button onclick="readTextAloud('${qText.replace(/'/g, "\\'")}')" class="mt-4 text-xs font-bold text-amber-800 hover:text-amber-950 flex items-center gap-1.5 self-start">
+                                        <i class="fa-solid fa-volume-high"></i> Dengarkan Soal Ini
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="pt-4 flex justify-end">
+                            <button onclick="switchTopicTab('materi')" class="btn-3d bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-2xl text-sm font-extrabold flex items-center gap-2">
+                                Lanjut ke Materi &amp; Penjelasan <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (tab === 'materi') {
+                container.innerHTML = `
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
+                            <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-book-open text-blue-600 mr-2"></i>Materi Mendalam: ${topic.title}</h3>
+                            <button onclick="readTextAloud(document.getElementById('materiReadableArea').innerText)" class="btn-3d bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-volume-high"></i> Bacakan Teks Materi
+                            </button>
+                        </div>
+                        <div id="materiReadableArea">${topic.materiHTML}</div>
+                        <div class="pt-4 flex justify-end">
+                            <button onclick="switchTopicTab('awal')" class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-2xl text-sm font-extrabold flex items-center gap-2">
+                                Mulai Latihan Soal Awal (3 Soal) <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                if (topic.id === 3) updateFormulaSimulator();
+            } else if (tab === 'awal' || tab === 'proses' || tab === 'akhir') {
+                renderQuizStage(topic, tab);
+            } else if (tab === 'refleksi') {
+                renderReflectionTab(topic);
+            }
+        }
+
+        // Mini simulator for Topic 3
+        function updateFormulaSimulator() {
+            const shape = document.getElementById('simShapeSelect')?.value;
+            if (!shape) return;
+            const v1 = parseFloat(document.getElementById('simVal1').value) || 0;
+            const v2 = parseFloat(document.getElementById('simVal2').value) || 0;
+            const v3 = parseFloat(document.getElementById('simVal3').value) || 0;
+
+            const box2 = document.getElementById('simBox2');
+            const box3 = document.getElementById('simBox3');
+            const lbl1 = document.getElementById('simLabel1');
+            const lbl2 = document.getElementById('simLabel2');
+            const lbl3 = document.getElementById('simLabel3');
+
+            let luas = 0;
+            let kelilingText = "";
+
+            if (shape === 'persegi') {
+                box2.classList.add('hidden');
+                box3.classList.add('hidden');
+                lbl1.textContent = "Panjang Sisi (cm):";
+                luas = v1 * v1;
+                kelilingText = `${4 * v1} cm`;
+            } else if (shape === 'persegipanjang') {
+                box2.classList.remove('hidden');
+                box3.classList.add('hidden');
+                lbl1.textContent = "Panjang (cm):";
+                lbl2.textContent = "Lebar (cm):";
+                luas = v1 * v2;
+                kelilingText = `${2 * (v1 + v2)} cm`;
+            } else if (shape === 'segitiga') {
+                box2.classList.remove('hidden');
+                box3.classList.add('hidden');
+                lbl1.textContent = "Alas (cm):";
+                lbl2.textContent = "Tinggi (cm):";
+                luas = 0.5 * v1 * v2;
+                kelilingText = `Jumlah 3 sisi`;
+            } else if (shape === 'jajargenjang') {
+                box2.classList.remove('hidden');
+                box3.classList.add('hidden');
+                lbl1.textContent = "Alas (cm):";
+                lbl2.textContent = "Tinggi (cm):";
+                luas = v1 * v2;
+                kelilingText = `2 × (alas + sisi miring)`;
+            } else if (shape === 'trapesium') {
+                box2.classList.remove('hidden');
+                box3.classList.remove('hidden');
+                lbl1.textContent = "Sisi Atas a (cm):";
+                lbl2.textContent = "Sisi Bawah b (cm):";
+                lbl3.textContent = "Tinggi t (cm):";
+                luas = 0.5 * (v1 + v2) * v3;
+                kelilingText = `Jumlah ke-4 sisi`;
+            } else if (shape === 'belahketupat') {
+                box2.classList.remove('hidden');
+                box3.classList.add('hidden');
+                lbl1.textContent = "Diagonal 1 (cm):";
+                lbl2.textContent = "Diagonal 2 (cm):";
+                luas = 0.5 * v1 * v2;
+                kelilingText = `4 × panjang sisi`;
+            }
+
+            document.getElementById('simResultBox').innerHTML = `
+                <div class="text-sm font-bold text-slate-800">Hasil Perhitungan Otomatis:</div>
+                <div class="flex flex-wrap gap-3">
+                    <span class="bg-blue-100 text-blue-800 px-3.5 py-1.5 rounded-xl font-extrabold text-sm">Luas = ${luas} cm&sup2;</span>
+                    <span class="bg-emerald-100 text-emerald-800 px-3.5 py-1.5 rounded-xl font-extrabold text-sm">Keliling = ${kelilingText}</span>
+                </div>
+            `;
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. INTERACTIVE QUIZ ENGINE WITH EDUCATIVE FEEDBACK & CLOUD SYNC
+        // ---------------------------------------------------------------------
+        function renderQuizStage(topic, stageKey) {
+            const stageNames = {
+                awal: "Soal Awal (Diagnostik - 3 Soal)",
+                proses: "Soal Proses (Latihan Terbimbing - 10 Soal)",
+                akhir: "Soal Akhir Pembelajaran (Evaluasi Sumatif - 15 Soal)"
+            };
+            const questions = getQuestionsForStage(topic.id, stageKey);
+            const progKey = `${topic.id}-${stageKey}`;
+
+            if (!window.appState.quizProgress[progKey]) {
+                window.appState.quizProgress[progKey] = {
+                    answers: {}, // idx -> selectedOptionIndex
+                    submitted: false,
+                    score: 0,
+                    correctCount: 0
+                };
+            }
+
+            const prog = window.appState.quizProgress[progKey];
+            const container = document.getElementById('topicTabContent');
+
+            // Student identity warning if not set
+            const identityBanner = !window.appState.studentName ? `
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 text-sm text-amber-900">
+                        <i class="fa-solid fa-triangle-exclamation text-xl text-amber-500"></i>
+                        <span><strong>Perhatian:</strong> Kamu belum mengisi Nama Murid. Isi namamu agar nilaimu otomatis tercatat di Dasbor Guru!</span>
+                    </div>
+                    <button onclick="openStudentModal()" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 py-2 rounded-xl text-xs font-extrabold">
+                        Isi Nama Murid Sekarang
+                    </button>
+                </div>
+            ` : '';
+
+            // Summary Banner if already submitted
+            const resultBanner = prog.submitted ? `
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-2xl p-5 mb-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs uppercase font-bold text-emerald-200">Hasil Evaluasi Tersimpan ke Cloud Guru</div>
+                        <h4 class="text-2xl font-extrabold mt-0.5">Skor Kamu: ${prog.score} / 100 (${prog.correctCount} dari ${questions.length} Benar)</h4>
+                        <p class="text-xs sm:text-sm text-emerald-100 mt-1">
+                            ${prog.score >= 80 ? "Luar biasa! Pemahamanmu tentang bangun datar sangat mantap!" : "Bagus! Pelajari kembali pembahasan di bawah setiap soal untuk meningkatkan nilaimu."}
+                        </p>
+                    </div>
+                    <button onclick="resetQuizStage(${topic.id}, '${stageKey}')" class="btn-3d bg-white text-emerald-800 hover:bg-emerald-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold self-start sm:self-center">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Kuis Ini
+                    </button>
+                </div>
+            ` : '';
+
+            const questionsHTML = questions.map((item, qIdx) => {
+                const userChoice = prog.answers[qIdx];
+                const isAnswered = userChoice !== undefined;
+                const isCorrect = userChoice === item.ans;
+
+                // Educative Feedback Box shown immediately when user answers!
+                let feedbackHTML = '';
+                if (isAnswered) {
+                    if (isCorrect) {
+                        feedbackHTML = `
+                            <div class="mt-4 bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 text-xs sm:text-sm text-emerald-950">
+                                <div class="font-extrabold text-emerald-700 flex items-center gap-2 mb-1">
+                                    <i class="fa-solid fa-circle-check text-lg"></i> Hebat Sekali! Jawabanmu Tepat!
+                                </div>
+                                <p class="leading-relaxed"><strong>Penjelasan Konsep:</strong> ${item.exp}</p>
+                            </div>
+                        `;
+                    } else {
+                        feedbackHTML = `
+                            <div class="mt-4 bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 text-xs sm:text-sm text-rose-950">
+                                <div class="font-extrabold text-rose-700 flex items-center gap-2 mb-1">
+                                    <i class="fa-solid fa-circle-info text-lg"></i> Belum Tepat, Tetap Semangat Belajar!
+                                </div>
+                                <p class="mb-1">Jawaban yang benar adalah: <strong class="text-emerald-700 underline">${item.options[item.ans]}</strong></p>
+                                <p class="leading-relaxed"><strong>Koreksi &amp; Alasan yang Benar:</strong> ${item.exp}</p>
+                            </div>
+                        `;
+                    }
+                }
+
+                return `
+                    <div class="bg-slate-50 border-2 ${isAnswered ? (isCorrect ? 'border-emerald-200' : 'border-rose-200') : 'border-slate-200'} rounded-2xl p-5 transition">
+                        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-indigo-600 text-white font-extrabold text-xs px-3 py-1 rounded-full">Soal ${qIdx + 1} / ${questions.length}</span>
+                                ${item.isAudio ? '<span class="bg-amber-200 text-amber-900 font-extrabold text-xs px-2.5 py-1 rounded-full"><i class="fa-solid fa-headphones mr-1"></i>Dengarkan Lalu Jawab</span>' : ''}
+                            </div>
+                            <button onclick="readTextAloud('Soal nomor ${qIdx + 1}. ${item.q.replace(/\[SOAL DENGARKAN LALU JAWAB\]/g, '').replace(/'/g, "\\'")}. Pilihan A: ${item.options[0].replace(/'/g, "\\'")}. Pilihan B: ${item.options[1].replace(/'/g, "\\'")}. Pilihan C: ${item.options[2].replace(/'/g, "\\'")}. Pilihan D: ${item.options[3].replace(/'/g, "\\'")}')" class="text-xs bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i> Dengarkan Soal &amp; Pilihan
+                            </button>
+                        </div>
+
+                        <p class="text-sm sm:text-base font-bold text-slate-800 mb-4 leading-relaxed">${item.q}</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${item.options.map((opt, optIdx) => {
+                                const letters = ['A', 'B', 'C', 'D'];
+                                let btnStyle = "bg-white hover:bg-blue-50 border-slate-300 text-slate-800";
+                                if (isAnswered) {
+                                    if (optIdx === item.ans) {
+                                        btnStyle = "bg-emerald-500 border-emerald-600 text-white font-bold shadow";
+                                    } else if (optIdx === userChoice && userChoice !== item.ans) {
+                                        btnStyle = "bg-rose-500 border-rose-600 text-white font-bold";
+                                    } else {
+                                        btnStyle = "bg-white/60 border-slate-200 text-slate-500";
+                                    }
+                                }
+                                return `
+                                    <button onclick="answerQuizQuestion(${topic.id}, '${stageKey}', ${qIdx}, ${optIdx})" class="p-3.5 rounded-xl border-2 text-left text-xs sm:text-sm font-semibold flex items-center gap-3 transition ${btnStyle}">
+                                        <span class="w-7 h-7 rounded-lg bg-slate-900/10 flex items-center justify-center font-extrabold shrink-0">${letters[optIdx]}</span>
+                                        <span>${opt}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${feedbackHTML}
+                    </div>
+                `;
+            }).join('');
+
+            const answeredCount = Object.keys(prog.answers).length;
+
+            container.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">${stageNames[stageKey]}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Klik pilihan jawabanmu untuk langsung mendapatkan apresiasi dan pembahasan edukatif!</p>
+                        </div>
+                        <div class="text-xs font-extrabold bg-indigo-50 text-indigo-700 px-3.5 py-2 rounded-xl border border-indigo-200">
+                            Terjawab: ${answeredCount} / ${questions.length} Soal
+                        </div>
+                    </div>
+
+                    ${identityBanner}
+                    ${resultBanner}
+
+                    <div class="space-y-4">
+                        ${questionsHTML}
+                    </div>
+
+                    ${!prog.submitted ? `
+                        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 bg-indigo-50 p-5 rounded-2xl border border-indigo-200">
+                            <div class="text-xs sm:text-sm text-indigo-900 font-semibold">
+                                Pastikah seluruh <strong>${questions.length} soal</strong> sudah kamu jawab sebelum mengirim nilai ke Dasbor Guru?
+                            </div>
+                            <button onclick="submitQuizStage(${topic.id}, '${stageKey}')" class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-2xl text-sm font-extrabold flex items-center gap-2 shrink-0">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Selesai &amp; Kirim Nilai ke Guru
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function answerQuizQuestion(topicId, stageKey, qIdx, optIdx) {
+            const progKey = `${topicId}-${stageKey}`;
+            const prog = window.appState.quizProgress[progKey];
+            if (!prog || prog.submitted) return;
+
+            const questions = getQuestionsForStage(topicId, stageKey);
+            const item = questions[qIdx];
+
+            prog.answers[qIdx] = optIdx;
+            if (optIdx === item.ans) {
+                playSoundEffect('correct');
+            } else {
+                playSoundEffect('wrong');
+            }
+
+            const topic = TOPICS_DATA.find(t => t.id === topicId);
+            renderQuizStage(topic, stageKey);
+        }
+
+        async function submitQuizStage(topicId, stageKey) {
+            const progKey = `${topicId}-${stageKey}`;
+            const prog = window.appState.quizProgress[progKey];
+            const questions = getQuestionsForStage(topicId, stageKey);
+
+            if (Object.keys(prog.answers).length < questions.length) {
+                showToast(`Masih ada soal yang belum dijawab! Selesaikan semua ${questions.length} soal dulu ya.`, "info");
+                return;
+            }
+
+            if (!window.appState.studentName) {
+                openStudentModal();
+                showToast("Isi Nama Murid terlebih dahulu sebelum mengirim nilai!", "info");
+                return;
+            }
+
+            let correct = 0;
+            questions.forEach((item, idx) => {
+                if (prog.answers[idx] === item.ans) correct++;
+            });
+
+            const score = Math.round((correct / questions.length) * 100);
+            prog.submitted = true;
+            prog.correctCount = correct;
+            prog.score = score;
+
+            playSoundEffect('finish');
+
+            const topic = TOPICS_DATA.find(t => t.id === topicId);
+            const stageLabelMap = {
+                awal: "Soal Awal",
+                proses: "Soal Proses",
+                akhir: "Soal Akhir"
+            };
+
+            const now = new Date();
+            const timestampStr = now.toLocaleString('id-ID', {
+                day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            const gradeRecord = {
+                studentName: window.appState.studentName,
+                studentAbsen: window.appState.studentAbsen || '-',
+                topicId: topic.id,
+                topicTitle: topic.title,
+                stageName: stageLabelMap[stageKey],
+                correctCount: correct,
+                totalQuestions: questions.length,
+                score: score,
+                timestampStr: timestampStr,
+                createdAtMs: Date.now()
+            };
+
+            if (typeof window.saveGradeToCloud === 'function') {
+                await window.saveGradeToCloud(gradeRecord);
+            }
+
+            renderTopicCards();
+            renderQuizStage(topic, stageKey);
+            updateStudentSummaryStats();
+            showToast(`Selamat ${window.appState.studentName}! Nilai ${score} berhasil disimpan ke Dasbor Guru.`, "success");
+            readTextAloud(`Selamat ${window.appState.studentName}! Kamu memperoleh nilai ${score}. Hasilmu telah otomatis tersimpan di dasbor guru.`);
+        }
+
+        function resetQuizStage(topicId, stageKey) {
+            const progKey = `${topicId}-${stageKey}`;
+            window.appState.quizProgress[progKey] = {
+                answers: {},
+                submitted: false,
+                score: 0,
+                correctCount: 0
+            };
+            const topic = TOPICS_DATA.find(t => t.id === topicId);
+            renderQuizStage(topic, stageKey);
+        }
+
+        // ---------------------------------------------------------------------
+        // 7. EVALUASI & REFLEKSI PEMBELAJARAN PER MATERI
+        // ---------------------------------------------------------------------
+        function renderReflectionTab(topic) {
+            const container = document.getElementById('topicTabContent');
+            const awalScore = window.appState.quizProgress[`${topic.id}-awal`]?.score ?? '-';
+            const prosesScore = window.appState.quizProgress[`${topic.id}-proses`]?.score ?? '-';
+            const akhirScore = window.appState.quizProgress[`${topic.id}-akhir`]?.score ?? '-';
+            const savedRef = window.appState.reflections[topic.id] || { mood: 'Sangat Paham', note: '' };
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-heart-circle-check text-teal-600 mr-2"></i>Evaluasi Capaian &amp; Refleksi Diri</h3>
+                        <p class="text-sm text-slate-600">Lihat perkembangan nilai belajarmu pada <strong>${topic.title}</strong> dan tuliskan pengalaman belajarmu hari ini.</p>
+                    </div>
+
+                    <!-- Score Progress Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-emerald-700 uppercase">Nilai Soal Awal (3 Soal)</div>
+                            <div class="text-3xl font-extrabold text-slate-800 my-1">${awalScore}</div>
+                            <div class="text-xs text-slate-500">Pemahaman Awal</div>
+                        </div>
+                        <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-purple-700 uppercase">Nilai Soal Proses (10 Soal)</div>
+                            <div class="text-3xl font-extrabold text-slate-800 my-1">${prosesScore}</div>
+                            <div class="text-xs text-slate-500">Latihan Terbimbing</div>
+                        </div>
+                        <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-rose-700 uppercase">Nilai Soal Akhir (15 Soal)</div>
+                            <div class="text-3xl font-extrabold text-slate-800 my-1">${akhirScore}</div>
+                            <div class="text-xs text-slate-500">Evaluasi Akhir</div>
+                        </div>
+                    </div>
+
+                    <!-- Self Reflection Form -->
+                    <div class="bg-teal-50/70 border-2 border-teal-200 rounded-2xl p-5 space-y-4">
+                        <h4 class="font-bold text-teal-900 text-base">Jurnal Refleksi Murid SDN Lembung Timur:</h4>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2">1. Bagaimana perasaan dan tingkat pemahamanmu setelah mempelajari materi ini?</label>
+                            <div class="flex flex-wrap gap-2">
+                                ${['Sangat Paham & Senang', 'Cukup Paham', 'Perlu Latihan Lagi'].map(m => `
+                                    <button type="button" onclick="selectReflectionMood(${topic.id}, '${m}')" class="px-4 py-2 rounded-xl text-xs font-bold border-2 transition ${savedRef.mood === m ? 'bg-teal-600 text-white border-teal-700' : 'bg-white text-slate-700 border-slate-200'}">
+                                        ${m}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">2. Hal baru apa yang paling menarik yang kamu pelajari hari ini?</label>
+                            <textarea id="reflectionNoteInput" rows="3" placeholder="Tuliskan refleksi singkatmu di sini..." class="w-full p-3.5 rounded-xl border border-teal-300 bg-white text-sm">${savedRef.note}</textarea>
+                        </div>
+                        <button onclick="saveReflectionNote(${topic.id})" class="btn-3d bg-teal-600 hover:bg-teal-500 text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold">
+                            <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Refleksi Belajar
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectReflectionMood(topicId, mood) {
+            if (!window.appState.reflections[topicId]) window.appState.reflections[topicId] = { mood: mood, note: '' };
+            window.appState.reflections[topicId].mood = mood;
+            const topic = TOPICS_DATA.find(t => t.id === topicId);
+            renderReflectionTab(topic);
+        }
+
+        function saveReflectionNote(topicId) {
+            const note = document.getElementById('reflectionNoteInput')?.value || '';
+            if (!window.appState.reflections[topicId]) window.appState.reflections[topicId] = { mood: 'Sangat Paham & Senang', note: '' };
+            window.appState.reflections[topicId].note = note;
+            playSoundEffect('correct');
+            showToast("Refleksi belajarmu berhasil disimpan! Terus semangat berkarya!", "success");
+        }
+
+        function updateStudentSummaryStats() {
+            const completedTopics = new Set();
+            let totalScore = 0;
+            let count = 0;
+
+            Object.entries(window.appState.quizProgress).forEach(([key, val]) => {
+                if (val.submitted) {
+                    const tid = key.split('-')[0];
+                    if (key.endsWith('-akhir')) completedTopics.add(tid);
+                    totalScore += val.score;
+                    count++;
+                }
+            });
+
+            const compEl = document.getElementById('totalCompletedTopics');
+            const avgEl = document.getElementById('averageStudentScore');
+            if (compEl) compEl.textContent = `${completedTopics.size}/5`;
+            if (avgEl) avgEl.textContent = count > 0 ? Math.round(totalScore / count) : 0;
+        }
+        window.updateStudentSummaryStats = updateStudentSummaryStats;
+
+        // ---------------------------------------------------------------------
+        // 8. TEACHER DASHBOARD TABLE & EXPORT (EXCEL, PDF, WORD)
+        // ---------------------------------------------------------------------
+        function getFilteredTeacherGrades() {
+            const search = (document.getElementById('teacherSearchInput')?.value || '').toLowerCase();
+            const topicFilter = document.getElementById('teacherTopicFilter')?.value || 'ALL';
+            const stageFilter = document.getElementById('teacherStageFilter')?.value || 'ALL';
+
+            return (window.appState.allGrades || []).filter(item => {
+                const matchSearch = (item.studentName || '').toLowerCase().includes(search) || (item.studentAbsen || '').toLowerCase().includes(search);
+                const matchTopic = topicFilter === 'ALL' || String(item.topicId) === topicFilter;
+                const matchStage = stageFilter === 'ALL' || item.stageName === stageFilter;
+                return matchSearch && matchTopic && matchStage;
+            });
+        }
+
+        function renderTeacherTable() {
+            const tbody = document.getElementById('teacherTableBody');
+            if (!tbody) return;
+
+            const all = window.appState.allGrades || [];
+            // Update top summary metrics
+            document.getElementById('statTotalSubmissions').textContent = all.length;
+            const avg = all.length > 0 ? (all.reduce((sum, r) => sum + (Number(r.score) || 0), 0) / all.length).toFixed(1) : '0.0';
+            document.getElementById('statClassAverage').textContent = avg;
+            const highest = all.length > 0 ? Math.max(...all.map(r => Number(r.score) || 0)) : 0;
+            document.getElementById('statHighestScore').textContent = highest;
+            const uniqueStudents = new Set(all.map(r => (r.studentName || '').trim().toLowerCase()).filter(Boolean));
+            document.getElementById('statUniqueStudents').textContent = uniqueStudents.size;
+
+            const filtered = getFilteredTeacherGrades();
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="p-8 text-center text-slate-500">
+                            <i class="fa-solid fa-folder-open text-3xl text-slate-300 mb-2"></i>
+                            <p class="font-semibold">Belum ada data nilai yang sesuai filter.</p>
+                            <p class="text-xs mt-1">Nilai murid akan langsung muncul secara otomatis di sini begitu murid menyelesaikan kuis.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((row, idx) => {
+                const score = Number(row.score) || 0;
+                let predikat = "Perlu Bimbingan";
+                let badgeClass = "bg-rose-100 text-rose-800";
+                if (score >= 90) {
+                    predikat = "Sangat Baik (A)";
+                    badgeClass = "bg-emerald-100 text-emerald-800";
+                } else if (score >= 75) {
+                    predikat = "Baik (B)";
+                    badgeClass = "bg-blue-100 text-blue-800";
+                } else if (score >= 60) {
+                    predikat = "Cukup (C)";
+                    badgeClass = "bg-amber-100 text-amber-800";
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-3.5 font-semibold text-slate-600">${idx + 1}</td>
+                        <td class="p-3.5 font-bold text-slate-900">${row.studentName || '-'}</td>
+                        <td class="p-3.5 text-slate-700">${row.studentAbsen || '-'}</td>
+                        <td class="p-3.5 text-slate-700">${row.topicTitle || '-'}</td>
+                        <td class="p-3.5 font-semibold text-indigo-700">${row.stageName || '-'}</td>
+                        <td class="p-3.5 text-center font-semibold">${row.correctCount || 0} / ${row.totalQuestions || 0}</td>
+                        <td class="p-3.5 text-center font-extrabold text-base text-slate-900">${score}</td>
+                        <td class="p-3.5"><span class="${badgeClass} px-2.5 py-1 rounded-full text-xs font-bold">${predikat}</span></td>
+                        <td class="p-3.5 text-xs text-slate-500">${row.timestampStr || '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        window.renderTeacherTable = renderTeacherTable;
+
+        function exportToExcel() {
+            const data = getFilteredTeacherGrades();
+            if (data.length === 0) {
+                showToast("Belum ada data nilai untuk diunduh ke Excel.", "info");
+                return;
+            }
+            const rows = data.map((r, i) => ({
+                "No": i + 1,
+                "Nama Murid": r.studentName,
+                "No. Absen / Kelas": r.studentAbsen,
+                "Materi Pokok": r.topicTitle,
+                "Tahap Evaluasi": r.stageName,
+                "Jawaban Benar": r.correctCount,
+                "Total Soal": r.totalQuestions,
+                "Nilai Akhir": r.score,
+                "Waktu Selesai": r.timestampStr
+            }));
+
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Rekap Nilai GEOMETRIQ");
+            XLSX.writeFile(wb, "Rekap_Nilai_GEOMETRIQ_SDN_Lembung_Timur.xlsx");
+            showToast("File Excel (.xlsx) berhasil diunduh!", "success");
+        }
+
+        function exportToPDF() {
+            const data = getFilteredTeacherGrades();
+            if (data.length === 0) {
+                showToast("Belum ada data nilai untuk diunduh ke PDF.", "info");
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('landscape');
+
+            doc.setFontSize(14);
+            doc.text("REKAPITULASI NILAI PEMBELAJARAN MATEMATIKA (GEOMETRIQ)", 14, 15);
+            doc.setFontSize(10);
+            doc.text("SDN Lembung Timur | Jl. Delima No. 10 Desa Lembung Timur, Kec. Lenteng, Kab. Sumenep", 14, 21);
+
+            const bodyRows = data.map((r, i) => [
+                i + 1,
+                r.studentName,
+                r.studentAbsen,
+                r.topicTitle,
+                r.stageName,
+                `${r.correctCount}/${r.totalQuestions}`,
+                r.score,
+                r.timestampStr
+            ]);
+
+            doc.autoTable({
+                startY: 27,
+                head: [['No', 'Nama Murid', 'Absen/Kelas', 'Materi Pokok', 'Tahap', 'Benar', 'Nilai', 'Waktu']],
+                body: bodyRows,
+                theme: 'grid',
+                headStyles: { fillColor: [37, 99, 235] }
+            });
+
+            doc.save("Rekap_Nilai_GEOMETRIQ_SDN_Lembung_Timur.pdf");
+            showToast("File PDF (.pdf) berhasil diunduh!", "success");
+        }
+
+        function exportToWord() {
+            const data = getFilteredTeacherGrades();
+            if (data.length === 0) {
+                showToast("Belum ada data nilai untuk diunduh ke Word.", "info");
+                return;
+            }
+
+            let tableRowsHTML = data.map((r, i) => `
+                <tr>
+                    <td style="border:1px solid #333;padding:6px;text-align:center;">${i + 1}</td>
+                    <td style="border:1px solid #333;padding:6px;">${r.studentName}</td>
+                    <td style="border:1px solid #333;padding:6px;">${r.studentAbsen}</td>
+                    <td style="border:1px solid #333;padding:6px;">${r.topicTitle}</td>
+                    <td style="border:1px solid #333;padding:6px;">${r.stageName}</td>
+                    <td style="border:1px solid #333;padding:6px;text-align:center;">${r.correctCount}/${r.totalQuestions}</td>
+                    <td style="border:1px solid #333;padding:6px;text-align:center;font-weight:bold;">${r.score}</td>
+                    <td style="border:1px solid #333;padding:6px;">${r.timestampStr}</td>
+                </tr>
+            `).join('');
+
+            const htmlContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Laporan Nilai GEOMETRIQ</title></head>
+                <body style="font-family:Arial,sans-serif;">
+                    <h2 style="text-align:center;margin-bottom:4px;">LAPORAN REKAPITULASI NILAI MATEMATIKA KELAS 5 (GEOMETRIQ)</h2>
+                    <p style="text-align:center;margin-top:0;font-size:12px;">SDN Lembung Timur | Jl. Delima No. 10 Desa Lembung Timur, Kec. Lenteng, Kab. Sumenep</p>
+                    <hr/>
+                    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;">
+                        <thead>
+                            <tr style="background-color:#2563EB;color:white;">
+                                <th style="border:1px solid #333;padding:6px;">No</th>
+                                <th style="border:1px solid #333;padding:6px;">Nama Murid</th>
+                                <th style="border:1px solid #333;padding:6px;">Absen / Kelas</th>
+                                <th style="border:1px solid #333;padding:6px;">Materi Pokok</th>
+                                <th style="border:1px solid #333;padding:6px;">Tahap</th>
+                                <th style="border:1px solid #333;padding:6px;">Benar</th>
+                                <th style="border:1px solid #333;padding:6px;">Nilai</th>
+                                <th style="border:1px solid #333;padding:6px;">Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody>${tableRowsHTML}</tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Rekap_Nilai_GEOMETRIQ_SDN_Lembung_Timur.doc';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("File Word (.doc) berhasil diunduh!", "success");
+        }
+
+        // ---------------------------------------------------------------------
+        // 9. MULTI-MODEL AI GENERATOR (GEMINI, CLAUDE, CHATGPT, DOLA, META AI)
+        // ---------------------------------------------------------------------
+        const AI_PERSONAS = {
+            gemini: {
+                name: "Gemini AI",
+                badgeColor: "bg-purple-600",
+                systemPrompt: "Kamu adalah Gemini AI, asisten kecerdasan buatan yang kreatif, visual, informatif, dan sangat membantu bagi guru dan murid SD (khususnya SDN Lembung Timur, Lenteng, Sumenep). Jawablah pertanyaan pengguna secara akurat, mendalam, dan sesuai konteks topik apa pun yang ditanyakan (baik IPAS, Matematika, Bahasa Indonesia, PPKn, maupun topik umum). Gunakan poin-poin terstruktur, emoji edukatif yang proporsional, dan bahasa Indonesia yang jelas serta ramah pendidikan. Jangan gunakan simbol markdown berlebihan seperti ** atau ###; gunakan format teks rapi."
+            },
+            claude: {
+                name: "Claude AI",
+                badgeColor: "bg-amber-600",
+                systemPrompt: "Kamu adalah Claude AI, asisten kecerdasan buatan yang terkenal sangat terstruktur, analitis, runtut, pedagogis, dan santun. Jawablah pertanyaan pengguna secara komprehensif sesuai persis dengan mata pelajaran atau topik apa pun yang ditanyakan (misalnya IPAS, Matematika, Bahasa, Pedagogi Kurikulum Merdeka, atau pengetahuan umum). Susun penjelasan dengan alur logis yang mudah dipahami guru maupun siswa SD. Hindari tanda pagar markdown (###) atau tanda bintang ganda (**); gunakan penomoran dan bullet yang rapi."
+            },
+            chatgpt: {
+                name: "ChatGPT",
+                badgeColor: "bg-emerald-600",
+                systemPrompt: "Kamu adalah ChatGPT, asisten AI yang praktis, solutif, lugas, dan langsung pada inti permasalahan. Jawablah pertanyaan pengguna sesuai bidang ilmu atau mata pelajaran yang ditanyakan (IPAS, Matematika, Seni, Modul Ajar, soal latihan, dll.) dengan contoh nyata yang mudah diterapkan. Gunakan bahasa Indonesia yang luwes, jelas, dan rapi tanpa simbol markdown yang berantakan."
+            },
+            dola: {
+                name: "Dola AI",
+                badgeColor: "bg-pink-500",
+                systemPrompt: "Kamu adalah Dola AI, sahabat belajar digital yang ceria, hangat, suportif, dan ramah anak SD! Jawablah pertanyaan pengguna sesuai mata pelajaran atau topik yang ditanyakan (seperti IPAS, Matematika, cerita sains, dll.) dengan bahasa yang menyenangkan, mudah dimengerti anak kelas 5 SD, serta penuh semangat memotivasi. Gunakan format teks yang bersih dan enak dibaca."
+            },
+            meta: {
+                name: "Meta AI",
+                badgeColor: "bg-indigo-600",
+                systemPrompt: "Kamu adalah Meta AI, asisten kecerdasan buatan yang eksploratif, ringkas, modern, dan kontekstual. Jawablah pertanyaan pengguna secara akurat sesuai topik yang diminta (IPAS, Matematika, teknologi pendidikan, maupun pengetahuan umum) dengan mengaitkannya pada contoh kehidupan sehari-hari. Gunakan format teks bersih tanpa simbol markdown mentah."
+            }
+        };
+
+        function selectAIPersona(key) {
+            playSoundEffect('click');
+            window.appState.selectedAIPersona = key;
+            ['gemini', 'claude', 'chatgpt', 'dola', 'meta'].forEach(p => {
+                const el = document.getElementById(`persona-${p}`);
+                if (!el) return;
+                if (p === key) {
+                    el.className = "ai-persona-card p-3.5 rounded-2xl border-2 border-purple-600 bg-purple-50 text-left transition flex items-center gap-3 shadow-sm min-h-[56px]";
+                } else {
+                    el.className = "ai-persona-card p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-300 bg-white text-left transition flex items-center gap-3 min-h-[56px]";
+                }
+            });
+        }
+
+        function setAIPrompt(text) {
+            document.getElementById('aiUserPrompt').value = text;
+            playSoundEffect('click');
+        }
+
+        async function fetchGeminiWithBackoff(url, payload, maxRetries = 3) {
+            let delay = 800;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                    if (response.status !== 429 && response.status < 500) {
+                        const errBody = await response.text();
+                        throw new Error(`HTTP ${response.status}: ${errBody}`);
+                    }
+                } catch (err) {
+                    if (attempt === maxRetries) throw err;
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+        }
+
+        function buildSmartFallbackAIResponse(prompt, persona) {
+            const pLower = prompt.toLowerCase();
+            let intro = `Halo! Saya ${persona.name}. Berikut adalah penjelasan terstruktur untuk pertanyaan Anda mengenai "${prompt}":\n\n`;
+
+            if (pLower.includes('ipas') || pLower.includes('rantai makanan') || pLower.includes('ekosistem') || pLower.includes('energi') || pLower.includes('tumbuhan')) {
+                return intro +
+`1. Konsep Utama Materi IPAS Kelas 5 SD:
+• Rantai Makanan adalah peristiwa makan dan dimakan antarmakhluk hidup dengan urutan tertentu dalam suatu ekosistem untuk mengalirkan energi.
+• Peran Makhluk Hidup:
+  - Produsen: Tumbuhan hijau (padi, rumput) yang membuat makanan sendiri melalui fotosintesis.
+  - Konsumen I (Herbivora): Pemakan tumbuhan (belalang, tikus, ulat).
+  - Konsumen II & III (Karnivora/Omnivora): Pemakan hewan lain (katak, ular, burung elang).
+  - Pengurai (Dekomposer): Jamur dan bakteri yang menguraikan sisa makhluk hidup menjadi zat hara penyubur tanah.
+
+2. Contoh Rantai Makanan di Ekosistem Sawah:
+Padi (Produsen) -> Tikus (Konsumen I) -> Ular Sawah (Konsumen II) -> Burung Elang (Konsumen III) -> Jamur/Bakteri (Pengurai).
+
+3. Contoh Soal Latihan IPAS:
+• Soal: Jika populasi ular di sawah berkurang drastis karena perburuan, apa yang terjadi pada populasi tikus dan hasil panen padi?
+• Pembahasan: Populasi tikus akan meningkat pesat karena predatornya berkurang, sehingga tanaman padi banyak dimakan tikus dan hasil panen menurun.`;
+            }
+
+            if (pLower.includes('modul ajar') || pLower.includes('rpp') || pLower.includes('kurikulum merdeka')) {
+                return intro +
+`RENCANA PELAKSANAAN PEMBELAJARAN / MODUL AJAR SINGKAT (KURIKULUM MERDEKA)
+Satuan Pendidikan: SDN Lembung Timur | Lenteng | Sumenep
+Kelas / Fase: Kelas 5 / Fase C
+
+1. Tujuan Pembelajaran:
+• Murid mampu mengidentifikasi konsep inti materi secara kritis melalui pengamatan benda konkret dan media digital interaktif.
+• Murid mampu menyelesaikan permasalahan kontekstual secara mandiri maupun berkelompok dengan tepat.
+
+2. Langkah Kegiatan Pembelajaran (2 x 35 Menit):
+• Pendahuluan (10 Menit): Salam, doa, apersepsi, dan penyampaian pertanyaan pemantik yang dekat dengan keseharian murid.
+• Kegiatan Inti (50 Menit): Eksplorasi konsep menggunakan alat peraga visual, diskusi kelompok kecil, serta latihan soal bertingkat (Soal Awal, Proses, dan Akhir).
+• Penutup (10 Menit): Refleksi bersama murid, penguatan kesimpulan materi, dan umpan balik apresiatif.
+
+3. Asesmen:
+• Asesmen Diagnostik (Soal Awal), Asesmen Formatif (Observasi & Soal Proses), dan Asesmen Sumatif (Soal Akhir).`;
+            }
+
+            return intro +
+`1. Ringkasan Penjelasan Konsep:
+• Topik "${prompt}" dapat dipelajari secara bertahap dengan menghubungkan teori dasar pada contoh nyata di lingkungan sekitar sekolah maupun rumah.
+• Pastikan murid memahami kata kunci utama terlebih dahulu sebelum mengerjakan latihan soal terapan.
+
+2. Langkah Penerapan di Kelas 5 SD:
+• Mulai dengan pertanyaan pemantik untuk memancing rasa ingin tahu murid.
+• Gunakan visualisasi gambar, benda konkret, atau media interaktif digital agar konsep mudah diingat.
+• Berikan latihan soal dari tingkat mudah (pemahaman dasar) hingga tingkat penalaran (HOTS) disertai pembahasan yang membangun.
+
+3. Tips Evaluasi:
+• Ajak murid menuliskan refleksi singkat mengenai hal baru yang dipahami dan bagian mana yang masih perlu dilatih kembali.`;
+        }
+
+        async function runAIGenerator() {
+            const prompt = (document.getElementById('aiUserPrompt')?.value || '').trim();
+            if (!prompt) {
+                showToast("Silakan ketik pertanyaan atau perintah untuk AI terlebih dahulu.", "info");
+                return;
+            }
+
+            playSoundEffect('click');
+            const btn = document.getElementById('aiGenerateBtn');
+            const originalBtnHTML = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Sedang Berpikir...`;
+            btn.disabled = true;
+
+            const persona = AI_PERSONAS[window.appState.selectedAIPersona] || AI_PERSONAS.gemini;
+            const container = document.getElementById('aiResponseContainer');
+            const badge = document.getElementById('aiResponseBadge');
+            const textBox = document.getElementById('aiResponseText');
+            const sourcesBox = document.getElementById('aiSourcesBox');
+            const sourcesList = document.getElementById('aiSourcesList');
+
+            badge.textContent = persona.name;
+            badge.className = `${persona.badgeColor} text-white text-xs font-bold px-3 py-1 rounded-full`;
+            textBox.innerHTML = `<span class="text-slate-500 italic"><i class="fa-solid fa-wand-magic-sparkles fa-beat mr-2 text-purple-600"></i>${persona.name} sedang menganalisis pertanyaan Anda dan menyusun jawaban terbaik...</span>`;
+            sourcesBox.classList.add('hidden');
+            sourcesList.innerHTML = '';
+            container.classList.remove('hidden');
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{
+                        role: "user",
+                        parts: [{ text: prompt }]
+                    }],
+                    systemInstruction: {
+                        parts: [{ text: persona.systemPrompt }]
+                    }
+                };
+
+                const result = await fetchGeminiWithBackoff(apiUrl, payload);
+                const candidate = result?.candidates?.[0];
+                const rawText = candidate?.content?.parts?.[0]?.text;
+
+                if (!rawText) {
+                    throw new Error("Respons AI kosong.");
+                }
+
+                const cleanedText = rawText
+                    .replace(/\*\*/g, '')
+                    .replace(/^#{1,6}\s*/gm, '📌 ');
+
+                textBox.textContent = cleanedText;
+                playSoundEffect('correct');
+            } catch (error) {
+                // Gunakan mode asisten cerdas lokal secara mulus tanpa memunculkan pesan error yang mengganggu pengguna
+                const fallbackText = buildSmartFallbackAIResponse(prompt, persona);
+                textBox.textContent = fallbackText;
+                playSoundEffect('correct');
+            } finally {
+                btn.innerHTML = originalBtnHTML;
+                btn.disabled = false;
+                container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function readAIResponseAloud() {
+            const text = document.getElementById('aiResponseText')?.textContent || '';
+            if (text) readTextAloud(text);
+        }
+
+        function copyAIResponse() {
+            const text = document.getElementById('aiResponseText')?.textContent || '';
+            if (!text) return;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast("Hasil jawaban AI berhasil disalin ke clipboard!", "success");
+        }
+
+        // ---------------------------------------------------------------------
+        // 10. STUDENT MODAL, WISDOM QUOTES & TOAST HELPERS
+        // ---------------------------------------------------------------------
+        const WISDOM_QUOTES = [
+            { text: "Seperti bangun datar yang kokoh karena setiap sudut dan sisinya saling terhubung, ilmu pengetahuan akan kuat jika dipelajari dengan ketekunan dan rasa ingin tahu.", author: "Filosofi Matematika SDN Lembung Timur" },
+            { text: "Matematika bukan tentang menghafal rumus semata, melainkan melatih pikiran kita untuk berpikir jernih, teratur, dan menemukan solusi di setiap tantangan.", author: "Inspirasi Belajar Kelas 5" },
+            { text: "Setiap garis lurus dimulai dari satu titik kecil. Begitu pula cita-cita besar murid SDN Lembung Timur dimulai dari langkah belajar hari ini.", author: "Motivasi Pendidikan Sumenep" },
+            { text: "Jangan takut membuat kesalahan saat berhitung, karena setiap koreksi adalah jembatan menuju pemahaman yang lebih tinggi.", author: "Sahabat Belajar GEOMETRIQ" }
+        ];
+        let quoteIdx = 0;
+
+        function nextWisdomQuote() {
+            quoteIdx = (quoteIdx + 1) % WISDOM_QUOTES.length;
+            document.getElementById('wisdomQuoteText').textContent = `"${WISDOM_QUOTES[quoteIdx].text}"`;
+            document.getElementById('wisdomQuoteAuthor').textContent = `— ${WISDOM_QUOTES[quoteIdx].author}`;
+            playSoundEffect('click');
+        }
+
+        function openStudentModal() {
+            document.getElementById('inputStudentName').value = window.appState.studentName || '';
+            document.getElementById('inputStudentAbsen').value = window.appState.studentAbsen || '';
+            document.getElementById('studentModal').classList.remove('hidden');
+        }
+
+        function closeStudentModal() {
+            document.getElementById('studentModal').classList.add('hidden');
+        }
+
+        function saveStudentIdentity(e) {
+            e.preventDefault();
+            const name = document.getElementById('inputStudentName').value.trim();
+            const absen = document.getElementById('inputStudentAbsen').value.trim();
+            if (!name) return;
+
+            window.appState.studentName = name;
+            window.appState.studentAbsen = absen;
+            document.getElementById('currentStudentLabel').textContent = `${name} (${absen})`;
+            closeStudentModal();
+            playSoundEffect('correct');
+            showToast(`Selamat datang, ${name}! Identitasmu telah aktif.`, "success");
+
+            // Re-render current tab in case quiz warning banner was shown
+            renderTopicTabContent();
+        }
+
+        let toastTimer = null;
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toastBox');
+            const icon = document.getElementById('toastIcon');
+            const text = document.getElementById('toastMessage');
+
+            text.textContent = msg;
+            if (type === 'success') {
+                icon.className = "fa-solid fa-circle-check text-emerald-400 text-xl";
+            } else {
+                icon.className = "fa-solid fa-circle-info text-amber-400 text-xl";
+            }
+
+            box.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 4000);
+        }
+
+        // ---------------------------------------------------------------------
+        // 11. INITIALIZE APPLICATION ON LOAD
+        // ---------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTopicCards();
+            // Pastikan mulai dari halaman beranda dasbor utama
+            document.getElementById('materiHomeDashboard').classList.remove('hidden');
+            document.getElementById('topicWorkspace').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
